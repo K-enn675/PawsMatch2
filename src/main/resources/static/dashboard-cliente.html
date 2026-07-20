@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard cliente | PawsMatch</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="clienteDashboard">
+<header class="topbar">
+    <a class="brand" href="index.html">
+        <span class="brand-mark">🐾</span>
+        <span>PawsMatch<small>Gestión veterinaria</small></span>
+    </a>
+    <nav class="nav-links">
+<a href="/dashboard-cliente.html">Dashboard</a>
+<a href="/mascotas-cliente.html">Mis mascotas</a>
+<a href="/citas-cliente.html">Mis citas</a>
+<button onclick="logout()">Cerrar sesión</button>
+</nav>
+</header>
+<main class="container">
+
+<div class="page-header"><div><h1>Mi espacio PawsMatch</h1><p>Hola, <span data-user-name></span>.</p></div></div>
+<div id="page-message" class="hidden"></div>
+<section class="grid grid-3">
+    <article class="card metric"><div class="metric-label">Mascotas</div><div id="metric-pets" class="metric-value">0</div></article>
+    <article class="card metric"><div class="metric-label">Citas registradas</div><div id="metric-citas" class="metric-value">0</div></article>
+    <article class="card metric"><div class="metric-label">Pendientes</div><div id="metric-pending" class="metric-value">0</div></article>
+</section>
+<section class="grid grid-2" style="margin-top:18px">
+    <a class="card role-card" href="/mascotas-cliente.html"><h2>Mis mascotas</h2><p>Registra y consulta tus mascotas.</p></a>
+    <a class="card role-card" href="/citas-cliente.html"><h2>Mis citas</h2><p>Solicita y consulta el estado de tus citas.</p></a>
+</section>
+
+</main>
+<footer class="footer">PawsMatch · Proyecto académico Sprint 2</footer>
+<script src="js/common.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard veterinario | PawsMatch</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="veterinarioDashboard">
+<header class="topbar">
+    <a class="brand" href="index.html">
+        <span class="brand-mark">🐾</span>
+        <span>PawsMatch<small>Gestión veterinaria</small></span>
+    </a>
+    <nav class="nav-links">
+<a href="/dashboard-veterinario.html">Dashboard</a>
+<a href="/pacientes-veterinario.html">Pacientes</a>
+<button onclick="logout()">Cerrar sesión</button>
+</nav>
+</header>
+<main class="container">
+
+<div class="page-header"><div><h1>Panel veterinario</h1><p>Bienvenido, <span data-user-name></span>.</p></div></div>
+<div id="page-message" class="hidden"></div>
+<section class="grid grid-3">
+    <article class="card metric"><div class="metric-label">Citas asignadas</div><div id="metric-assigned" class="metric-value">0</div></article>
+    <article class="card metric"><div class="metric-label">Citas de hoy</div><div id="metric-today" class="metric-value">0</div></article>
+    <article class="card metric"><div class="metric-label">Completadas</div><div id="metric-completed" class="metric-value">0</div></article>
+</section>
+<a class="card role-card" style="margin-top:18px" href="/pacientes-veterinario.html">
+    <h2>Consultar pacientes</h2>
+    <p>Abrir expedientes, registrar diagnósticos, tratamientos y vacunas.</p>
+</a>
+
+</main>
+<footer class="footer">PawsMatch · Proyecto académico Sprint 2</footer>
+<script src="js/common.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>

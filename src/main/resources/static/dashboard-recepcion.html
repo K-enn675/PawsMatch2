@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard recepción | PawsMatch</title>
+   <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="recepcionDashboard">
+<header class="topbar">
+    <a class="brand" href="index.html">
+        <span class="brand-mark">🐾</span>
+        <span>PawsMatch<small>Gestión veterinaria</small></span>
+    </a>
+    <nav class="nav-links">
+<a href="/dashboard-recepcion.html">Dashboard</a>
+<a href="/citas-recepcion.html">Gestión de citas</a>
+<button onclick="logout()">Cerrar sesión</button>
+</nav>
+</header>
+<main class="container">
+
+<div class="page-header"><div><h1>Panel de recepción</h1><p>Bienvenido, <span data-user-name></span>.</p></div></div>
+<div id="page-message" class="hidden"></div>
+<section class="grid grid-3">
+    <article class="card metric"><div class="metric-label">Total de citas</div><div id="metric-total" class="metric-value">0</div></article>
+    <article class="card metric"><div class="metric-label">Solicitudes pendientes</div><div id="metric-pending" class="metric-value">0</div></article>
+    <article class="card metric"><div class="metric-label">Citas confirmadas</div><div id="metric-confirmed" class="metric-value">0</div></article>
+</section>
+<a class="card role-card" style="margin-top:18px" href="/citas-recepcion.html">
+    <h2>Administrar agenda</h2>
+    <p>Aceptar, rechazar, reagendar, cancelar y asignar veterinarios.</p>
+</a>
+
+</main>
+<footer class="footer">PawsMatch · Proyecto académico Sprint 2</footer>
+<script src="js/common.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>

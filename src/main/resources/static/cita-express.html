@@ -1,0 +1,32 @@
+<form id="express-form" class="form-grid" method="POST" action="/citas/express">
+    <!-- Datos del dueño -->
+    <input id="propietario" name="propietario" required>
+    <input id="telefono" name="telefono" required>
+    <input id="correo" name="correo" type="email" required>
+
+    <!-- Datos de la mascota -->
+    <input id="mascota" name="mascota" required>
+    <select id="especie" name="especie" required>
+        <option value="">Selecciona</option>
+        <option value="Perro">Perro</option>
+        <option value="Gato">Gato</option>
+    </select>
+    <input id="raza" name="raza">
+    <input id="edad" name="edad">
+
+    <!-- Datos de la cita -->
+    <select id="servicio" name="servicio" required>
+        <option value="">Selecciona un servicio</option>
+        <option value="Consulta">Consulta general</option>
+        <option value="Vacunación">Vacunación</option>
+    </select>
+    <input id="fecha" name="fecha" type="date" required>
+    <input id="hora" name="hora" type="time" required>
+    <textarea id="comentarios" name="comentarios"></textarea>
+
+    <!-- Botones -->
+    <button type="reset" class="btn btn-secondary">Limpiar</button>
+    <button type="submit" class="btn btn-primary">Enviar solicitud</button>
+</form>
+
+

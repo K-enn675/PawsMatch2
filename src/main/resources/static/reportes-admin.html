@@ -1,0 +1,34 @@
+<section class="card">
+    <form id="report-form" class="form-grid" method="POST" action="/reportes">
+        <input type="hidden" name="idUsuario" value="{{idUsuario}}">
+        <div class="form-group full">
+            <label for="tipo">Tipo de reporte</label>
+            <input id="tipo" name="tipo" required placeholder="Citas del mes, pacientes atendidos...">
+        </div>
+        <div class="form-group full">
+            <button class="btn btn-primary" type="submit">Registrar reporte</button>
+        </div>
+    </form>
+</section>
+
+<section style="margin-top:18px">
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>ID</th><th>Tipo</th><th>Fecha</th><th>Administrador</th></tr>
+            </thead>
+            <tbody id="reports-body">
+                <!-- Ejemplo de fila dinámica -->
+                <!--
+                <tr>
+                    <td>12</td>
+                    <td>Citas del mes</td>
+                    <td>2026-07-18</td>
+                    <td>Admin López</td>
+                </tr>
+                -->
+            </tbody>
+        </table>
+    </div>
+</section>
+

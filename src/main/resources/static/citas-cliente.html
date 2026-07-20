@@ -1,0 +1,40 @@
+<section class="card">
+    <form id="client-appointment-form" class="form-grid" method="POST" action="/citas/cliente">
+        <div class="form-group">
+            <label>Mascota</label>
+            <select name="idMascota" required></select>
+        </div>
+        <div class="form-group">
+            <label>Fecha</label>
+            <input name="fecha" type="date" required>
+        </div>
+        <div class="form-group">
+            <label>Hora</label>
+            <input name="hora" type="time" required>
+        </div>
+        <div class="form-group">
+            <label>Servicio</label>
+            <input name="servicio" required>
+        </div>
+        <div class="form-group full">
+            <button class="btn btn-primary" type="submit">Solicitar cita</button>
+        </div>
+    </form>
+</section>
+
+<section style="margin-top:18px">
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Mascota</th>
+                    <th>Servicio</th>
+                    <th>Estado</th>
+                    <th>Veterinario</th>
+                </tr>
+            </thead>
+            <tbody id="client-citas-body"></tbody>
+        </table>
+    </div>
+</section>

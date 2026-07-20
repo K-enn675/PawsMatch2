@@ -1,0 +1,53 @@
+<section class="card">
+    <form id="record-form" class="form-grid" method="POST" action="/expedientes">
+        <input type="hidden" name="idMascota" value="{{idMascota}}">
+        <div class="form-group full">
+            <label>Historial</label>
+            <textarea id="historial" name="historial"></textarea>
+        </div>
+        <div class="form-group full">
+            <label>Diagnóstico</label>
+            <textarea id="diagnostico" name="diagnostico"></textarea>
+        </div>
+        <div class="form-group full">
+            <label>Tratamiento</label>
+            <textarea id="tratamiento" name="tratamiento"></textarea>
+        </div>
+        <div class="form-group full">
+            <button class="btn btn-primary" type="submit">Guardar expediente</button>
+        </div>
+    </form>
+</section>
+
+<section class="grid grid-2" style="margin-top:18px">
+    <article class="card">
+        <h2>Registrar vacuna</h2>
+        <form id="vaccine-form" class="grid" method="POST" action="/vacunas">
+            <input type="hidden" name="idMascota" value="{{idMascota}}">
+            <div class="form-group">
+                <label>Vacuna</label>
+                <input name="nombre" required>
+            </div>
+            <div class="form-group">
+                <label>Fecha de aplicación</label>
+                <input name="fechaAplicacion" type="date" required>
+            </div>
+            <div class="form-group">
+                <label>Próxima aplicación</label>
+                <input name="proximaAplicacion" type="date">
+            </div>
+            <button class="btn btn-primary" type="submit">Registrar vacuna</button>
+        </form>
+    </article>
+    <article>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>Vacuna</th><th>Aplicación</th><th>Próxima</th></tr>
+                </thead>
+                <tbody id="vaccines-body"></tbody>
+            </table>
+        </div>
+    </article>
+</section>
+

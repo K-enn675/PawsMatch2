@@ -1,0 +1,41 @@
+<section class="card">
+    <h2>Nuevo usuario</h2>
+    <form id="user-form" class="form-grid" method="POST" action="/usuarios">
+        <div class="form-group"><label>Nombre</label><input name="nombre" required></div>
+        <div class="form-group"><label>Correo</label><input name="correo" type="email" required></div>
+        <div class="form-group"><label>Contraseña</label><input name="password" type="password" required></div>
+        <div class="form-group"><label>Rol</label>
+            <select name="rol" required>
+                <option value="Administrador">Administrador</option>
+                <option value="Recepcionista">Recepcionista</option>
+                <option value="Veterinario">Veterinario</option>
+                <option value="Cliente">Cliente</option>
+            </select>
+        </div>
+        <div class="form-group full">
+            <button class="btn btn-primary" type="submit">Registrar usuario</button>
+        </div>
+    </form>
+</section>
+
+<section style="margin-top:18px">
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>ID</th><th>Nombre</th><th>Correo</th><th>Rol</th></tr>
+            </thead>
+            <tbody id="users-body">
+                <!-- Ejemplo dinámico -->
+                <!--
+                <tr>
+                    <td>5</td>
+                    <td>Ana López</td>
+                    <td>ana@paws.com</td>
+                    <td>Veterinario</td>
+                </tr>
+                -->
+            </tbody>
+        </table>
+    </div>
+</section>
+

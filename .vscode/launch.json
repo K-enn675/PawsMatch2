@@ -1,0 +1,12 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Ejecutar PawsMatch",
+      "request": "launch",
+      "mainClass": "com.pawsmatch.PawsMatchApplication",
+      "projectName": "pawsmatch"
+    }
+  ]
+}

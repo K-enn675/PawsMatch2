@@ -1,0 +1,16 @@
+<section class="card">
+    <h2>Nueva mascota</h2>
+    <form id="pet-form" class="form-grid" method="POST" action="/mascotas">
+        <input type="hidden" name="idUsuario" value="{{idUsuario}}">
+        <div class="form-group"><label>Nombre</label><input name="nombre" required></div>
+        <div class="form-group"><label>Especie</label><input name="especie" required></div>
+        <div class="form-group"><label>Raza</label><input name="raza"></div>
+        <div class="form-group"><label>Edad</label><input name="edad" type="number" min="0"></div>
+        <div class="form-group full"><button class="btn btn-primary" type="submit">Registrar mascota</button></div>
+    </form>
+</section>
+
+<section id="pets-grid" class="grid grid-3" style="margin-top:18px">
+    <!-- Aquí se renderizan las mascotas del cliente -->
+</section>
+
