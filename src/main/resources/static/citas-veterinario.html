@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis citas | PawsMatch</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard-veterinario.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body data-page="veterinarioCitas">
+<header class="topbar">
+    <a class="brand" href="dashboard-veterinario.html"><span class="brand-mark">🐾</span><span>Paws Match<small>Gestión Veterinaria</small></span></a>
+    <nav class="nav-links">
+        <a href="dashboard-veterinario.html"><i class="fa-solid fa-chart-line"></i> Inicio</a>
+        <a class="active-link" href="citas-veterinario.html"><i class="fa-solid fa-calendar-days"></i> Citas</a>
+        <a href="pacientes-veterinario.html"><i class="fa-solid fa-address-card"></i> Pacientes</a>
+        <a href="login.html" onclick="localStorage.clear()"><i class="fa-solid fa-right-from-bracket"></i> Salir</a>
+    </nav>
+</header>
+<main class="vet-home-page">
+    <section class="vet-header">
+        <div><h1>Mis citas de hoy</h1><p>Consulta y gestiona únicamente las citas asignadas a tu agenda clínica.</p></div>
+        <a href="dashboard-veterinario.html" class="btn btn-secondary"><i class="fa-solid fa-arrow-left"></i> Volver al dashboard</a>
+    </section>
+    <div id="vet-citas-message" class="dashboard-error-message hidden" role="status" aria-live="polite"></div>
+    <section class="agenda-section standalone-agenda">
+        <div class="agenda-column-headings" aria-hidden="true">
+            <span>Hora</span><span>Paciente / servicio</span><span>Estado</span><span>Acción</span>
+        </div>
+        <div id="vet-citas-list" class="appointments-list"><div class="panel-empty-state">Cargando citas...</div></div>
+    </section>
+</main>
+<script src="js/pages.js"></script>
+<script src="js/citas-veterinario.js"></script>
+</body>
+</html>

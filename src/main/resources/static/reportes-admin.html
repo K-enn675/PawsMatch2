@@ -1,34 +1,303 @@
-<section class="card">
-    <form id="report-form" class="form-grid" method="POST" action="/reportes">
-        <input type="hidden" name="idUsuario" value="{{idUsuario}}">
-        <div class="form-group full">
-            <label for="tipo">Tipo de reporte</label>
-            <input id="tipo" name="tipo" required placeholder="Citas del mes, pacientes atendidos...">
-        </div>
-        <div class="form-group full">
-            <button class="btn btn-primary" type="submit">Registrar reporte</button>
-        </div>
-    </form>
-</section>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes | PawsMatch</title>
 
-<section style="margin-top:18px">
-    <div class="table-wrap">
-        <table>
-            <thead>
-                <tr><th>ID</th><th>Tipo</th><th>Fecha</th><th>Administrador</th></tr>
-            </thead>
-            <tbody id="reports-body">
-                <!-- Ejemplo de fila dinámica -->
-                <!--
-                <tr>
-                    <td>12</td>
-                    <td>Citas del mes</td>
-                    <td>2026-07-18</td>
-                    <td>Admin López</td>
-                </tr>
-                -->
-            </tbody>
-        </table>
-    </div>
-</section>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/reportes-admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
 
+<body data-page="adminReportes">
+
+<header class="topbar">
+    <a class="brand" href="dashboard-admin.html">
+        <span class="brand-mark">🐾</span>
+        <span>
+            Paws Match
+            <small>Panel administrativo</small>
+        </span>
+    </a>
+
+    <nav class="nav-links">
+        <a href="dashboard-admin.html">
+            <i class="fa-solid fa-chart-line"></i>
+            Inicio
+        </a>
+
+        <a href="usuarios-admin.html">
+            <i class="fa-solid fa-users-gear"></i>
+            Usuarios
+        </a>
+
+        <a class="active-link" href="reportes-admin.html">
+            <i class="fa-solid fa-chart-pie"></i>
+            Reportes
+        </a>
+
+        <a href="login.html" onclick="localStorage.clear()">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Salir
+        </a>
+    </nav>
+</header>
+
+<main class="reports-page">
+
+    <section class="reports-header">
+        <h1>Reportes administrativos</h1>
+        <p>
+            Consulta indicadores generales de la operación clínica, citas, pacientes,
+            servicios y actividad del sistema.
+        </p>
+    </section>
+
+    <section class="reports-layout">
+
+        <!-- PANEL IZQUIERDO -->
+        <aside class="reports-sidebar">
+
+            <div class="report-list">
+
+                <article class="report-item active-report" data-report="citas" role="button" tabindex="0">
+                    <div class="report-avatar">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+
+                    <div>
+                        <h3>
+                            Reporte de citas
+                            <i class="fa-solid fa-circle-check verified-icon"></i>
+                        </h3>
+                        <p>Solicitudes, estados y seguimiento</p>
+                    </div>
+                </article>
+
+                <article class="report-item" data-report="pacientes" role="button" tabindex="0">
+                    <div class="report-avatar">
+                        <i class="fa-solid fa-paw"></i>
+                    </div>
+
+                    <div>
+                        <h3>Reporte de pacientes</h3>
+                        <p>Mascotas registradas y expedientes</p>
+                    </div>
+                </article>
+
+                <article class="report-item" data-report="servicios" role="button" tabindex="0">
+                    <div class="report-avatar">
+                        <i class="fa-solid fa-stethoscope"></i>
+                    </div>
+
+                    <div>
+                        <h3>Reporte de servicios</h3>
+                        <p>Servicios más solicitados</p>
+                    </div>
+                </article>
+
+                <article class="report-item" data-report="usuarios" role="button" tabindex="0">
+                    <div class="report-avatar">
+                        <i class="fa-solid fa-users-gear"></i>
+                    </div>
+
+                    <div>
+                        <h3>Reporte de usuarios</h3>
+                        <p>Personal activo e inactivo</p>
+                    </div>
+                </article>
+
+                <article class="report-item" data-report="actividad" role="button" tabindex="0">
+                    <div class="report-avatar">
+                        <i class="fa-solid fa-notes-medical"></i>
+                    </div>
+
+                    <div>
+                        <h3>Actividad clínica</h3>
+                        <p>Expedientes, vacunas y consultas</p>
+                    </div>
+                </article>
+
+            </div>
+
+        </aside>
+
+        <!-- PANEL DERECHO -->
+        <section class="report-detail">
+
+            <div class="report-main-header">
+                <div class="report-title-block">
+                    <div class="report-main-icon">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+
+                    <div>
+                        <h2 id="report-title">
+                            Reporte de citas
+                            <i class="fa-solid fa-circle-check verified-icon"></i>
+                        </h2>
+                        <p id="report-subtitle">Resumen mensual de solicitudes, confirmaciones y estados de cita.</p>
+
+                        <div class="report-actions">
+                            <button id="refresh-report" class="btn btn-secondary" type="button">
+                                <i class="fa-solid fa-rotate-right"></i>
+                                Actualizar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="report-info-grid">
+                <div class="info-item">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span>Periodo:</span>
+                    <strong id="report-period">—</strong>
+                </div>
+
+                <div class="info-item">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <span>Generado por:</span>
+                    <strong id="report-author">—</strong>
+                </div>
+
+                <div class="info-item">
+                    <i class="fa-solid fa-clock"></i>
+                    <span>Actualización:</span>
+                    <strong id="report-updated">—</strong>
+                </div>
+
+                <div class="info-item">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Estado:</span>
+                    <strong id="report-status" class="status-ready">Sin datos</strong>
+                </div>
+            </div>
+
+            <div id="report-error-message" class="report-error-message hidden" role="status"></div>
+
+            <div id="report-metrics" class="metrics-grid">
+                <article class="metric-card">
+                    <div class="metric-icon">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+
+                    <div>
+                        <p class="metric-title">Citas registradas</p>
+                        <strong id="metric-total">0</strong>
+                        <small class="metric-description">Total del mes</small>
+                    </div>
+                </article>
+
+                <article class="metric-card">
+                    <div class="metric-icon">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+
+                    <div>
+                        <p class="metric-title">Confirmadas</p>
+                        <strong id="metric-confirmed">0</strong>
+                        <small class="metric-description">Del total</small>
+                    </div>
+                </article>
+
+                <article class="metric-card">
+                    <div class="metric-icon">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+
+                    <div>
+                        <p class="metric-title">Pendientes</p>
+                        <strong id="metric-pending">0</strong>
+                        <small class="metric-description">Por revisar</small>
+                    </div>
+                </article>
+
+                <article class="metric-card">
+                    <div class="metric-icon">
+                        <i class="fa-solid fa-calendar-xmark"></i>
+                    </div>
+
+                    <div>
+                        <p class="metric-title">Rechazadas</p>
+                        <strong id="metric-rejected">0</strong>
+                        <small class="metric-description">No disponibles</small>
+                    </div>
+                </article>
+            </div>
+
+            <div class="report-cards">
+
+                <article class="report-card chart-card">
+                    <h3 id="bars-title">
+                        <i class="fa-solid fa-chart-column"></i>
+                        Citas por estado
+                    </h3>
+
+                    <div id="report-bars" class="bars-chart">
+                        <div class="bar-item">
+                            <span>Confirmadas</span>
+                            <div class="bar-track">
+                                <div id="bar-confirmed-fill" class="bar-fill bar-confirmed" style="width: 0%;"></div>
+                            </div>
+                            <strong id="bar-confirmed-count">0</strong>
+                        </div>
+
+                        <div class="bar-item">
+                            <span>Pendientes</span>
+                            <div class="bar-track">
+                                <div id="bar-pending-fill" class="bar-fill bar-pending" style="width: 0%;"></div>
+                            </div>
+                            <strong id="bar-pending-count">0</strong>
+                        </div>
+
+                        <div class="bar-item">
+                            <span>Reagendadas</span>
+                            <div class="bar-track">
+                                <div id="bar-rescheduled-fill" class="bar-fill bar-rescheduled" style="width: 0%;"></div>
+                            </div>
+                            <strong id="bar-rescheduled-count">0</strong>
+                        </div>
+
+                        <div class="bar-item">
+                            <span>Rechazadas</span>
+                            <div class="bar-track">
+                                <div id="bar-rejected-fill" class="bar-fill bar-rejected" style="width: 0%;"></div>
+                            </div>
+                            <strong id="bar-rejected-count">0</strong>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="report-card">
+                    <h3 id="list-title">
+                        <i class="fa-solid fa-star"></i>
+                        Servicios más solicitados
+                    </h3>
+
+                    <div id="service-list" class="service-list">
+                        <div class="service-empty">Sin servicios registrados todavía.</div>
+                    </div>
+                </article>
+
+                <article class="report-card">
+                    <h3>
+                        <i class="fa-solid fa-clipboard-list"></i>
+                        Observaciones
+                    </h3>
+
+                    <p id="report-summary-text">Aún no hay datos suficientes para generar reportes.</p>
+                </article>
+
+            </div>
+
+        </section>
+
+    </section>
+
+</main>
+
+<script src="js/pages.js"></script>
+</body>
+</html>

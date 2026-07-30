@@ -1,40 +1,331 @@
-<section class="card">
-    <form id="client-appointment-form" class="form-grid" method="POST" action="/citas/cliente">
-        <div class="form-group">
-            <label>Mascota</label>
-            <select name="idMascota" required></select>
-        </div>
-        <div class="form-group">
-            <label>Fecha</label>
-            <input name="fecha" type="date" required>
-        </div>
-        <div class="form-group">
-            <label>Hora</label>
-            <input name="hora" type="time" required>
-        </div>
-        <div class="form-group">
-            <label>Servicio</label>
-            <input name="servicio" required>
-        </div>
-        <div class="form-group full">
-            <button class="btn btn-primary" type="submit">Solicitar cita</button>
-        </div>
-    </form>
-</section>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitar cita | PawsMatch</title>
 
-<section style="margin-top:18px">
-    <div class="table-wrap">
-        <table>
-            <thead>
-                <tr>
-                    <th>Fecha</th>
-                    <th>Mascota</th>
-                    <th>Servicio</th>
-                    <th>Estado</th>
-                    <th>Veterinario</th>
-                </tr>
-            </thead>
-            <tbody id="client-citas-body"></tbody>
-        </table>
-    </div>
-</section>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/cita-express.css">
+    <link rel="stylesheet" href="css/cliente.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body data-page="clienteCitas">
+
+<header class="topbar">
+    <a class="brand" href="dashboard-cliente.html">
+        <span class="brand-mark">🐾</span>
+        <span>
+            Paws Match
+            <small>Panel del cliente</small>
+        </span>
+    </a>
+
+    <nav class="nav-links">
+        <a href="dashboard-cliente.html">
+            <i class="fa-solid fa-chart-line"></i>
+            Dashboard
+        </a>
+
+        <a href="mascotas-cliente.html">
+            <i class="fa-solid fa-paw"></i>
+            Mis mascotas
+        </a>
+
+        <a class="active-link" href="citas-cliente.html">
+            <i class="fa-solid fa-calendar-check"></i>
+            Solicitar cita
+        </a>
+
+        <a href="login.html" onclick="localStorage.clear()">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Salir
+        </a>
+    </nav>
+</header>
+
+<main class="appointment-page">
+
+    <section class="appointment-header">
+        <h1>Solicita una cita para tu mascota</h1>
+        <p>
+            Selecciona una mascota registrada y elige el horario que prefieras.
+            Usaremos los datos de contacto guardados en tu cuenta para confirmar la cita.
+        </p>
+    </section>
+
+    <section class="appointment-layout">
+
+        <!-- FORMULARIO CLIENTE -->
+        <article class="appointment-card">
+            <form
+                id="cita-cliente-form"
+                class="appointment-form"
+                action="/api/citas/cliente"
+                method="post"
+                novalidate
+            >
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="mascota">Mascota registrada *</label>
+                        <select id="mascota" name="mascota" required>
+                            <option value="">Selecciona una mascota</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="servicio">Servicio requerido *</label>
+                        <select id="servicio" name="servicio" required>
+                            <option value="">Selecciona un servicio</option>
+                            <option value="Consulta general">Consulta general</option>
+                            <option value="Vacunación anual">Vacunación anual</option>
+                            <option value="Desparasitación">Desparasitación</option>
+                            <option value="Estética">Estética</option>
+                            <option value="Urgencia menor">Urgencia menor</option>
+                            <option value="Revisión médica">Revisión médica</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fechaPreferida">Fecha preferida *</label>
+                        <input
+                            type="date"
+                            id="fechaPreferida"
+                            name="fechaPreferida"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="horaPreferida">Hora preferida *</label>
+                        <input
+                            type="time"
+                            id="horaPreferida"
+                            name="horaPreferida"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group form-group-wide">
+                        <label for="comentarios">Comentarios adicionales</label>
+                        <textarea
+                            id="comentarios"
+                            name="comentarios"
+                            rows="4"
+                            placeholder="Describe brevemente el motivo de la consulta."
+                        ></textarea>
+                    </div>
+
+                </div>
+
+                <div
+                    id="cita-cliente-requirement"
+                    class="client-feedback"
+                    role="status"
+                    aria-live="polite"
+                    hidden
+                ></div>
+
+                <div
+                    id="cita-cliente-message"
+                    class="client-feedback"
+                    role="status"
+                    aria-live="polite"
+                    hidden
+                ></div>
+
+                <div class="form-actions">
+                    <button type="reset" class="btn btn-secondary">
+                        Limpiar
+                    </button>
+
+                    <button type="submit" class="btn btn-primary" disabled>
+                        <i class="fa-solid fa-calendar-plus"></i>
+                        Agendar cita
+                    </button>
+                </div>
+            </form>
+
+            <section
+                id="client-appointment-success"
+                class="appointment-success"
+                role="status"
+                aria-live="polite"
+                tabindex="-1"
+                hidden
+            >
+                <div class="success-icon" aria-hidden="true">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+
+                <h2>¡Cita enviada correctamente!</h2>
+                <p class="success-description">
+                    Tu solicitud fue enviada con éxito. Nuestro equipo revisará la información
+                    y se pondrá en contacto contigo para confirmar la disponibilidad.
+                </p>
+
+                <p class="response-time">
+                    <i class="fa-solid fa-clock" aria-hidden="true"></i>
+                    Tiempo estimado de respuesta: <strong>menos de 10 minutos.</strong>
+                </p>
+
+                <p class="request-folio">
+                    Folio de solicitud:
+                    <strong id="client-request-folio">Solicitud registrada</strong>
+                </p>
+
+                <div class="appointment-summary">
+                    <h3>Resumen de tu solicitud</h3>
+                    <dl class="summary-grid">
+                        <div>
+                            <dt>Mascota</dt>
+                            <dd id="client-summary-pet"></dd>
+                        </div>
+                        <div>
+                            <dt>Servicio</dt>
+                            <dd id="client-summary-service"></dd>
+                        </div>
+                        <div>
+                            <dt>Fecha preferida</dt>
+                            <dd id="client-summary-date"></dd>
+                        </div>
+                        <div>
+                            <dt>Hora preferida</dt>
+                            <dd id="client-summary-time"></dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <div class="success-actions">
+                    <button id="client-request-another" type="button" class="btn btn-primary">
+                        <i class="fa-solid fa-calendar-plus"></i>
+                        Solicitar otra cita
+                    </button>
+                    <button id="client-check-status" type="button" class="btn btn-secondary-outline">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        Consultar estado de mi cita
+                    </button>
+                    <a href="dashboard-cliente.html" class="btn btn-secondary">
+                        <i class="fa-solid fa-house"></i>
+                        Volver al inicio
+                    </a>
+                </div>
+            </section>
+        </article>
+
+        <!-- INFORMACIÓN LATERAL -->
+        <aside class="appointment-side">
+
+            <article class="info-card info-card-highlight">
+                <div class="info-icon">
+                    <i class="fa-solid fa-user-check"></i>
+                </div>
+
+                <div>
+                    <h3>Datos de contacto registrados</h3>
+                    <p>
+                        La clínica usará el teléfono y correo guardados en tu cuenta
+                        para confirmar la cita.
+                    </p>
+                </div>
+            </article>
+
+            <article class="info-card">
+                <div class="info-icon">
+                    <i class="fa-solid fa-paw"></i>
+                </div>
+
+                <div>
+                    <h3>Mascotas registradas</h3>
+                    <p>
+                        Si no aparece tu mascota, primero agrégala desde la sección
+                        “Mis mascotas”.
+                    </p>
+                </div>
+            </article>
+
+            <article class="info-card">
+                <div class="info-icon">
+                    <i class="fa-solid fa-clipboard-check"></i>
+                </div>
+
+                <div>
+                    <h3>Seguimiento desde tu cuenta</h3>
+                    <p>
+                        Podrás consultar si tu cita fue aceptada, rechazada o reagendada
+                        desde tu panel de cliente.
+                    </p>
+                </div>
+            </article>
+
+        </aside>
+
+    </section>
+
+    <section class="client-appointments-panel">
+        <div class="client-appointments-heading">
+            <div>
+                <h2>Mis citas</h2>
+                <p>Consulta las solicitudes realizadas desde tu cuenta.</p>
+            </div>
+        </div>
+
+        <div class="client-table-wrapper">
+            <table class="client-data-table">
+                <thead>
+                    <tr>
+                        <th>Mascota</th>
+                        <th>Servicio o motivo</th>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody id="client-citas-body">
+                    <tr class="client-empty-row">
+                        <td colspan="5">Cargando citas...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <section id="client-appointment-detail" class="client-appointment-detail" hidden>
+            <div class="client-detail-heading">
+                <div>
+                    <p>Detalle de tu cita</p>
+                    <span id="client-detail-status" class="client-status-badge"></span>
+                </div>
+                <i class="fa-solid fa-calendar-check"></i>
+            </div>
+
+            <p id="client-detail-message" class="client-detail-message"></p>
+
+            <dl class="client-detail-grid">
+                <div><dt>Folio</dt><dd id="client-detail-folio"></dd></div>
+                <div><dt>Mascota</dt><dd id="client-detail-pet"></dd></div>
+                <div><dt>Servicio</dt><dd id="client-detail-service"></dd></div>
+                <div><dt>Solicitante</dt><dd id="client-detail-owner"></dd></div>
+                <div><dt>Fecha</dt><dd id="client-detail-date"></dd></div>
+                <div><dt>Hora</dt><dd id="client-detail-time"></dd></div>
+            </dl>
+
+            <article class="client-reception-comment">
+                <h3>Comentario de recepción</h3>
+                <p id="client-detail-comment"></p>
+            </article>
+
+            <button id="client-detail-new-appointment" type="button" class="btn btn-primary" hidden>
+                <i class="fa-solid fa-calendar-plus"></i>
+                Realizar una cita nuevamente
+            </button>
+        </section>
+    </section>
+
+</main>
+
+<script src="js/pages.js"></script>
+<script src="js/cliente.js"></script>
+</body>
+</html>

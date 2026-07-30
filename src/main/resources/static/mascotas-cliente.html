@@ -1,16 +1,95 @@
-<section class="card">
-    <h2>Nueva mascota</h2>
-    <form id="pet-form" class="form-grid" method="POST" action="/mascotas">
-        <input type="hidden" name="idUsuario" value="{{idUsuario}}">
-        <div class="form-group"><label>Nombre</label><input name="nombre" required></div>
-        <div class="form-group"><label>Especie</label><input name="especie" required></div>
-        <div class="form-group"><label>Raza</label><input name="raza"></div>
-        <div class="form-group"><label>Edad</label><input name="edad" type="number" min="0"></div>
-        <div class="form-group full"><button class="btn btn-primary" type="submit">Registrar mascota</button></div>
-    </form>
-</section>
-
-<section id="pets-grid" class="grid grid-3" style="margin-top:18px">
-    <!-- Aquí se renderizan las mascotas del cliente -->
-</section>
-
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis mascotas y expedientes | PawsMatch</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/cita-express.css">
+    <link rel="stylesheet" href="css/mascotas-cliente.css">
+    <link rel="stylesheet" href="css/cliente.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body data-page="clienteMascotasExpedientes">
+<header class="topbar">
+    <a class="brand" href="dashboard-cliente.html"><span class="brand-mark">🐾</span><span>Paws Match<small>Panel del cliente</small></span></a>
+    <nav class="nav-links">
+        <a href="dashboard-cliente.html"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+        <a class="active-link" href="mascotas-cliente.html"><i class="fa-solid fa-paw"></i> Mis mascotas</a>
+        <a href="citas-cliente.html"><i class="fa-solid fa-calendar-check"></i> Solicitar cita</a>
+        <a href="login.html" onclick="localStorage.clear()"><i class="fa-solid fa-right-from-bracket"></i> Salir</a>
+    </nav>
+</header>
+<main class="pet-records-page">
+    <section class="appointment-header">
+        <h1>Mis mascotas y expedientes</h1>
+        <p>Gestiona a tus mascotas y consulta sus expedientes clínicos registrados en la plataforma.</p>
+    </section>
+    <div id="pet-page-message" class="pet-toast" role="status" aria-live="polite" hidden></div>
+    <section class="pet-records-layout">
+        <div class="pet-left-column">
+            <article class="appointment-card">
+                <div class="pet-section-title"><i class="fa-solid fa-circle-plus"></i><div><h2>Registrar mascota</h2><p>Agrega sus datos generales.</p></div></div>
+                <form id="mascota-cliente-form" class="appointment-form" novalidate>
+                    <div class="form-grid">
+                        <div class="form-group"><label for="nombre">Nombre de la mascota *</label><input id="nombre" name="nombre" type="text" required></div>
+                        <div class="form-group"><label for="especie">Especie *</label><input id="especie" name="especie" type="text" placeholder="Ej. Perro, gato, conejo" required></div>
+                        <div class="form-group"><label for="raza">Raza</label><input id="raza" name="raza" type="text"></div>
+                        <div class="form-group"><label for="edad">Edad aproximada *</label><input id="edad" name="edad" type="number" min="0" required></div>
+                    </div>
+                    <div class="form-actions"><button type="reset" class="btn btn-secondary">Limpiar</button><button type="submit" class="btn btn-primary"><i class="fa-solid fa-paw"></i> Guardar mascota</button></div>
+                </form>
+            </article>
+            <article class="pets-panel">
+                <div class="pet-section-title"><i class="fa-solid fa-list"></i><div><h2>Mis mascotas registradas</h2><p>Selecciona una para consultar su expediente.</p></div></div>
+                <div id="pets-grid" class="pets-grid"><p class="client-empty-state">Cargando mascotas...</p></div>
+            </article>
+        </div>
+        <section class="record-panel">
+            <div class="record-heading">
+                <div><h2>Expedientes de mis mascotas</h2><p>Información clínica registrada por el centro veterinario.</p></div>
+                <span class="readonly-label"><i class="fa-solid fa-eye"></i> Expediente de solo lectura</span>
+            </div>
+            <p class="readonly-note">La información clínica no puede ser editada.</p>
+            <div class="record-workspace">
+                <aside class="record-pet-nav">
+                    <h3>Selecciona una mascota</h3>
+                    <div id="record-pet-list" class="record-pet-list"><p class="client-empty-state">Cargando mascotas...</p></div>
+                </aside>
+                <div class="record-detail">
+                    <div id="record-loading" class="record-empty record-main-empty">Selecciona una mascota para consultar su expediente.</div>
+                    <div id="record-content" hidden>
+                <div class="patient-record-header">
+                    <span class="patient-record-avatar"><i class="fa-solid fa-paw"></i></span>
+                    <div class="patient-record-identity">
+                        <div><h2 id="record-header-name">Mascota</h2><span id="record-header-status" class="active-badge">Activo</span></div>
+                        <p id="record-header-description">Sin información</p>
+                    </div>
+                </div>
+                <article class="record-card general-card"><h3><i class="fa-solid fa-paw"></i> Datos generales</h3><div class="general-grid">
+                    <p><span>Nombre</span><strong id="record-name">Sin información</strong></p><p><span>Especie</span><strong id="record-species">Sin información</strong></p>
+                    <p><span>Raza</span><strong id="record-breed">Sin información</strong></p><p><span>Edad aproximada</span><strong id="record-age">Sin información</strong></p>
+                    <p><span>Estado</span><strong id="record-status">Sin información</strong></p></div></article>
+                <div class="record-card-grid">
+                    <article class="record-card"><h3><i class="fa-solid fa-stethoscope"></i> Última consulta</h3><div id="last-consultation" class="record-empty">No hay consultas registradas.</div></article>
+                    <article class="record-card"><h3><i class="fa-solid fa-calendar-plus"></i> Próxima cita / seguimiento</h3><div id="next-appointment" class="record-empty">No hay próximas citas registradas.</div></article>
+                    <article class="record-card"><h3><i class="fa-solid fa-syringe"></i> Vacunas aplicadas</h3><div id="record-vaccines" class="record-list">No hay vacunas registradas.</div></article>
+                    <article class="record-card"><h3><i class="fa-solid fa-notes-medical"></i> Notas del veterinario</h3><div id="record-notes" class="record-list">No hay notas médicas registradas.</div></article>
+                </div>
+                <button id="open-history" type="button" class="btn btn-secondary history-button"><i class="fa-solid fa-clock-rotate-left"></i> Ver historial completo</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+</main>
+<div id="history-modal" class="history-overlay" hidden>
+    <section class="history-modal" role="dialog" aria-modal="true" aria-labelledby="history-title">
+        <div class="history-header"><div><h2 id="history-title">Historial clínico</h2><p id="history-pet-name"></p></div><button id="close-history" type="button" aria-label="Cerrar historial"><i class="fa-solid fa-xmark"></i></button></div>
+        <div id="history-list" class="history-list"><p class="record-empty">Esta mascota aún no tiene historial clínico registrado.</p></div>
+    </section>
+</div>
+<script src="js/pages.js"></script>
+<script src="js/mascotas-cliente.js"></script>
+</body>
+</html>

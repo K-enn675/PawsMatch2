@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar usuario | PawsMatch</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/usuarios-admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="dashboard-admin.html">
+        <span class="brand-mark">🐾</span>
+        <span>
+            Paws Match
+            <small>Panel administrativo</small>
+        </span>
+    </a>
+
+    <nav class="nav-links">
+        <a href="dashboard-admin.html">
+            <i class="fa-solid fa-chart-line"></i>
+            Inicio
+        </a>
+        <a class="active-link" href="usuarios-admin.html">
+            <i class="fa-solid fa-users-gear"></i>
+            Usuarios
+        </a>
+    </nav>
+</header>
+
+<main class="users-admin-page">
+    <section class="users-heading">
+        <div>
+            <h1>Editar usuario</h1>
+            <p>Actualiza los datos de la cuenta seleccionada.</p>
+        </div>
+    </section>
+
+    <div id="editar-usuario-message" class="module-alert alert-error" role="alert" hidden>
+        <i class="alert-icon fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+        <span>El correo ya está registrado.</span>
+        <button class="alert-close" type="button" aria-label="Cerrar mensaje">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <section class="users-form-panel edit-user-panel">
+        <form id="editar-usuario-form" class="user-form" method="post" novalidate>
+            <div class="form-group">
+                <label for="nombre">Nombre completo *</label>
+                <input id="nombre" name="nombre" type="text" required>
+            </div>
+
+            <div class="form-group">
+                <label for="correo">Correo electrónico *</label>
+                <input id="correo" name="correo" type="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="rol">Rol *</label>
+                <select id="rol" name="rol" required>
+                    <option value="Recepcionista">Recepcionista</option>
+                    <option value="Veterinario">Veterinario</option>
+                    <option value="Cliente">Cliente</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Contraseña nueva (opcional)</label>
+                <input
+                    id="password"
+                    name="password"
+                    type="password"
+                    autocomplete="new-password"
+                    placeholder="Déjala vacía para conservar la contraseña actual"
+                >
+            </div>
+
+            <div class="form-actions">
+                <a class="btn btn-secondary" href="usuarios-admin.html">Cancelar</a>
+                <button class="btn btn-primary" type="submit">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    Guardar cambios
+                </button>
+            </div>
+        </form>
+    </section>
+</main>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const idUsuario = params.get("idUsuario");
+    const status = params.get("status");
+    const form = document.getElementById("editar-usuario-form");
+    const message = document.getElementById("editar-usuario-message");
+    const fields = {
+        nombre: document.getElementById("nombre"),
+        correo: document.getElementById("correo"),
+        rol: document.getElementById("rol"),
+        password: document.getElementById("password")
+    };
+    let messageTimer;
+
+    function showMessage(text, type = "error") {
+        clearTimeout(messageTimer);
+        message.querySelector("span").textContent = text;
+        message.className = `module-alert alert-${type}`;
+        message.hidden = false;
+        if (type === "success") {
+            messageTimer = setTimeout(() => {
+                message.hidden = true;
+            }, 6000);
+        }
+    }
+
+    function markField(field) {
+        field.closest(".form-group")?.classList.add("campo-error");
+        field.setAttribute("aria-invalid", "true");
+    }
+
+    function clearField(field) {
+        field.closest(".form-group")?.classList.remove("campo-error");
+        field.setAttribute("aria-invalid", "false");
+    }
+
+    Object.values(fields).forEach(field => {
+        ["input", "change"].forEach(eventName => field.addEventListener(eventName, () => {
+            if (field.value.trim()) clearField(field);
+        }));
+    });
+
+    message.querySelector(".alert-close").addEventListener("click", () => {
+        clearTimeout(messageTimer);
+        message.hidden = true;
+    });
+
+    form.addEventListener("submit", event => {
+        const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.correo.value.trim());
+        const invalidFields = [];
+
+        if (!fields.nombre.value.trim()) invalidFields.push(fields.nombre);
+        if (!emailValid) invalidFields.push(fields.correo);
+        if (!fields.rol.value) invalidFields.push(fields.rol);
+        if (fields.password.value && fields.password.value.length < 6) {
+            invalidFields.push(fields.password);
+        }
+
+        Object.values(fields).forEach(field => {
+            invalidFields.includes(field) ? markField(field) : clearField(field);
+        });
+
+        if (invalidFields.length) {
+            event.preventDefault();
+            const text = fields.password.value && fields.password.value.length < 6
+                ? "La contraseña debe tener al menos 6 caracteres."
+                : !emailValid
+                    ? "Ingresa un correo electrónico válido."
+                    : "Completa los campos obligatorios.";
+            showMessage(text);
+            invalidFields[0].focus();
+        }
+    });
+
+    if (status === "correo-duplicado"
+            || status === "password-corta"
+            || status === "rol-invalido"
+            || status === "admin-no-permitido") {
+        const messageText = status === "password-corta"
+            ? "La contraseña debe tener al menos 6 caracteres."
+            : status === "admin-no-permitido"
+                ? "No se pueden promover nuevos administradores desde este formulario."
+            : status === "rol-invalido"
+                ? "El rol seleccionado no es válido."
+                : "El correo ya está registrado.";
+
+        showMessage(messageText);
+
+        window.history.replaceState(
+            {},
+            document.title,
+            `/editar-usuario.html?idUsuario=${encodeURIComponent(idUsuario)}`
+        );
+    }
+
+    if (!idUsuario) {
+        window.location.href = "/usuarios-admin.html";
+    } else {
+        form.action = `/admin/usuarios/actualizar/${encodeURIComponent(idUsuario)}`;
+
+        fetch(`/api/usuarios/${encodeURIComponent(idUsuario)}`)
+            .then(response => {
+                if (response.status === 401 || response.status === 403) {
+                    window.location.href = "/login.html";
+                    throw new Error("Acceso no autorizado");
+                }
+                if (!response.ok) {
+                    throw new Error("Usuario no encontrado");
+                }
+                return response.json();
+            })
+            .then(usuario => {
+                document.getElementById("nombre").value = usuario.nombre;
+                document.getElementById("correo").value = usuario.correo;
+                if (usuario.rol === "Administrador"
+                        && !document.querySelector('#rol option[value="Administrador"]')) {
+                    document.getElementById("rol").prepend(
+                        new Option("Administrador", "Administrador")
+                    );
+                }
+                document.getElementById("rol").value = usuario.rol;
+            })
+            .catch(error => {
+                if (error.message === "Acceso no autorizado") return;
+                showMessage("No se pudo cargar el usuario.");
+                form.querySelectorAll("input, select, button").forEach(control => {
+                    control.disabled = true;
+                });
+            });
+    }
+</script>
+</body>
+</html>

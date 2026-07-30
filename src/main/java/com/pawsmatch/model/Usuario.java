@@ -18,6 +18,9 @@ public class Usuario {
     @Column(nullable = false, unique = true, length = 100)
     private String correo;
 
+    @Column(name = "telefono", length = 20)
+    private String telefono;
+
     @JsonIgnore
     @Column(nullable = false, length = 100)
     private String password;
@@ -51,6 +54,14 @@ public class Usuario {
         this.correo = correo;
     }
 
+    public String getTelefono() {
+        return telefono;
+    }
+
+    public void setTelefono(String telefono) {
+        this.telefono = telefono;
+    }
+
     public String getPassword() {
         return password;
     }
@@ -67,4 +78,3 @@ public class Usuario {
         this.rol = rol;
     }
 }
-

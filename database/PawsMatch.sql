@@ -10,6 +10,7 @@ CREATE TABLE Usuario (
     idUsuario INT PRIMARY KEY IDENTITY(1,1),
     nombre NVARCHAR(100) NOT NULL,
     correo NVARCHAR(100) NOT NULL UNIQUE,
+    telefono NVARCHAR(20) NULL,
     password NVARCHAR(100) NOT NULL,
     rol NVARCHAR(20) NOT NULL
         CHECK (rol IN ('Administrador', 'Recepcionista', 'Veterinario', 'Cliente'))
@@ -66,6 +67,8 @@ CREATE TABLE Cita (
     fecha DATE NOT NULL,
     hora TIME NOT NULL,
     motivo NVARCHAR(255),
+    folio NVARCHAR(30) NULL,
+    comentarioRecepcion NVARCHAR(500) NULL,
     estado NVARCHAR(50) DEFAULT 'Pendiente',
     idMascota INT NOT NULL,
     idInvitado INT NULL,
@@ -76,6 +79,10 @@ CREATE TABLE Cita (
     FOREIGN KEY (idRecepcionista) REFERENCES Usuario(idUsuario),
     FOREIGN KEY (idVeterinario) REFERENCES Usuario(idUsuario)
 );
+GO
+
+CREATE UNIQUE INDEX UX_Cita_Folio ON Cita(folio)
+WHERE folio IS NOT NULL;
 GO
 
 -- 7. Tabla Reporte

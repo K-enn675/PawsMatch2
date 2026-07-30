@@ -3,38 +3,96 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard veterinario | PawsMatch</title>
+    <title>Dashboard Veterinario | PawsMatch</title>
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard-veterinario.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body data-page="veterinarioDashboard">
 <header class="topbar">
-    <a class="brand" href="index.html">
+    <a class="brand" href="dashboard-veterinario.html">
         <span class="brand-mark">🐾</span>
-        <span>PawsMatch<small>Gestión veterinaria</small></span>
+        <span>Paws Match<small>Gestión Veterinaria</small></span>
     </a>
     <nav class="nav-links">
-<a href="/dashboard-veterinario.html">Dashboard</a>
-<a href="/pacientes-veterinario.html">Pacientes</a>
-<button onclick="logout()">Cerrar sesión</button>
-</nav>
+        <a class="active-link" href="dashboard-veterinario.html"><i class="fa-solid fa-chart-line"></i> Inicio</a>
+        <a href="citas-veterinario.html"><i class="fa-solid fa-calendar-days"></i> Citas</a>
+        <a href="pacientes-veterinario.html"><i class="fa-solid fa-address-card"></i> Pacientes</a>
+        <a href="login.html" onclick="localStorage.clear()"><i class="fa-solid fa-right-from-bracket"></i> Salir</a>
+    </nav>
 </header>
-<main class="container">
 
-<div class="page-header"><div><h1>Panel veterinario</h1><p>Bienvenido, <span data-user-name></span>.</p></div></div>
-<div id="page-message" class="hidden"></div>
-<section class="grid grid-3">
-    <article class="card metric"><div class="metric-label">Citas asignadas</div><div id="metric-assigned" class="metric-value">0</div></article>
-    <article class="card metric"><div class="metric-label">Citas de hoy</div><div id="metric-today" class="metric-value">0</div></article>
-    <article class="card metric"><div class="metric-label">Completadas</div><div id="metric-completed" class="metric-value">0</div></article>
-</section>
-<a class="card role-card" style="margin-top:18px" href="/pacientes-veterinario.html">
-    <h2>Consultar pacientes</h2>
-    <p>Abrir expedientes, registrar diagnósticos, tratamientos y vacunas.</p>
-</a>
+<main class="vet-home-page">
+    <section class="vet-header">
+        <div>
+            <h1 id="dashboard-welcome-title">Bienvenido de vuelta</h1>
+            <p>Consulta tu agenda clínica, revisa pacientes asignados y actualiza expedientes médicos.</p>
+        </div>
+    </section>
 
+    <section class="vet-summary-grid">
+        <article class="summary-card">
+            <div class="summary-icon"><i class="fa-solid fa-calendar-day"></i></div>
+            <div><p>Citas de hoy</p><strong id="metric-citas-hoy">0</strong><small>Agenda clínica asignada</small></div>
+        </article>
+        <article class="summary-card">
+            <div class="summary-icon"><i class="fa-solid fa-paw"></i></div>
+            <div><p>Pacientes atendidos</p><strong id="metric-pacientes-atendidos">0</strong><small>Consultas completadas</small></div>
+        </article>
+        <article class="summary-card">
+            <div class="summary-icon"><i class="fa-solid fa-notes-medical"></i></div>
+            <div><p>Expedientes</p><strong id="metric-expedientes">0</strong><small>Actualizados hoy</small></div>
+        </article>
+        <article class="summary-card">
+            <div class="summary-icon"><i class="fa-solid fa-syringe"></i></div>
+            <div><p>Vacunas</p><strong id="metric-vacunas">0</strong><small>Aplicadas hoy</small></div>
+        </article>
+    </section>
+
+    <section class="vet-dashboard-grid">
+        <aside class="quick-actions-panel">
+            <div class="dashboard-section-title">
+                <h2>Acciones rápidas</h2>
+                <p>Accesos principales de gestión clínica.</p>
+            </div>
+            <div class="vet-quick-actions">
+                <a href="citas-veterinario.html" class="vet-quick-card">
+                    <span class="vet-quick-icon"><i class="fa-solid fa-calendar-check"></i></span>
+                    <span><strong>Citas</strong><small>Ver y gestionar tu agenda de citas de hoy.</small></span>
+                    <i class="fa-solid fa-arrow-right quick-arrow"></i>
+                </a>
+                <a href="pacientes-veterinario.html" class="vet-quick-card">
+                    <span class="vet-quick-icon"><i class="fa-solid fa-notes-medical"></i></span>
+                    <span><strong>Expedientes</strong><small>Accede y actualiza los expedientes médicos.</small></span>
+                    <i class="fa-solid fa-arrow-right quick-arrow"></i>
+                </a>
+            </div>
+            <div class="quick-info-card">
+                <i class="fa-solid fa-circle-info"></i>
+                <p>Estos accesos rápidos te permiten revisar tu agenda del día y consultar los expedientes clínicos de tus pacientes de forma ágil.</p>
+            </div>
+        </aside>
+
+        <section class="recent-patients-panel">
+            <div class="section-title-row">
+                <div>
+                    <h2>Pacientes recientes</h2>
+                    <p>Consulta los últimos pacientes atendidos o asignados a tu agenda clínica.</p>
+                </div>
+            </div>
+            <div class="recent-patients-table-wrap">
+                <table class="recent-patients-table">
+                    <thead>
+                        <tr><th>Paciente / Mascota</th><th>Propietario</th><th>Servicio reciente</th><th>Última atención</th><th>Estado</th><th>Acción</th></tr>
+                    </thead>
+                    <tbody id="recent-patients-body">
+                        <tr><td colspan="6" class="recent-patients-empty"><strong>Cargando pacientes recientes...</strong></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </section>
 </main>
-<footer class="footer">PawsMatch · Proyecto académico Sprint 2</footer>
-<script src="js/common.js"></script>
 <script src="js/pages.js"></script>
 </body>
 </html>

@@ -6,16 +6,17 @@
     <title>Iniciar sesión | PawsMatch</title>
 
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/login.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 
-<body>
+<body data-page="login">
 
 <header class="topbar">
     <a class="brand" href="index.html">
         <span class="brand-mark">🐾</span>
         <span>
-            PawsMatch
+            Paws Match
             <small>Clínica Veterinaria</small>
         </span>
     </a>
@@ -43,6 +44,7 @@
     <section class="login-card card">
         <div class="section-title">
             <i class="fa-solid fa-lock"></i>
+
             <div>
                 <h1>Iniciar sesión</h1>
                 <p>Bienvenido de vuelta. Nos alegra verte.</p>
@@ -51,40 +53,46 @@
 
         <div id="login-message" class="hidden"></div>
 
-        <form id="login-form" class="form-login">
+        <form id="login-form" class="form-login" onsubmit="return false;" novalidate>
             <div class="form-group">
                 <label for="correo">Correo electrónico</label>
+
                 <div class="input-icon">
                     <i class="fa-solid fa-envelope"></i>
-                    <input 
-                        id="correo" 
-                        name="correo" 
-                        type="email" 
-                        required 
-                        value="carlos.admin@paws.com"
+
+                    <input
+                        id="correo"
+                        name="correo"
+                        type="email"
+                        required
                         placeholder="correo@paws.com"
                     >
                 </div>
+                <small id="correo-error" class="field-error" aria-live="polite"></small>
             </div>
 
             <div class="form-group">
                 <label for="password">Contraseña</label>
+
                 <div class="input-icon">
                     <i class="fa-solid fa-key"></i>
-                    <input 
-                        id="password" 
-                        name="password" 
-                        type="password" 
-                        required 
-                        value="123456"
+
+                    <input
+                        id="password"
+                        name="password"
+                        type="password"
+                        required
+                        minlength="6"
+                        placeholder="Contraseña"
                     >
                 </div>
+                <small id="password-error" class="field-error" aria-live="polite"></small>
             </div>
 
             <div class="login-options">
                 <label class="remember">
                     <input type="checkbox" checked>
-                    Recordarme
+                    <span>Recordarme</span>
                 </label>
 
                 <a href="#">¿Olvidaste tu contraseña?</a>
@@ -94,12 +102,11 @@
                 Iniciar sesión
             </button>
 
-            <div class="demo-users">
-                <p><strong>Cuentas de prueba:</strong></p>
-                <small>
-                    admin@pawsmatch.com · recepcion@pawsmatch.com · veterinario@pawsmatch.com · cliente@pawsmatch.com
-                </small>
-            </div>
+            <p class="register-link">
+                ¿Aún no tienes cuenta?
+            <a href="registro.html">Crear cuenta</a>
+            </p>
+
         </form>
     </section>
 
@@ -107,6 +114,7 @@
         <div class="feature-list">
             <div class="feature-line">
                 <i class="fa-solid fa-check"></i>
+
                 <div>
                     <h3>Consulta el estado de tus citas</h3>
                     <p>Revisa y gestiona tus próximas consultas de forma interactiva.</p>
@@ -115,6 +123,7 @@
 
             <div class="feature-line">
                 <i class="fa-solid fa-check"></i>
+
                 <div>
                     <h3>Expediente digital unificado</h3>
                     <p>Consulta vacunas aplicadas y diagnósticos de tus mascotas.</p>
@@ -123,6 +132,7 @@
 
             <div class="feature-line">
                 <i class="fa-solid fa-check"></i>
+
                 <div>
                     <h3>Recibe recordatorios importantes</h3>
                     <p>Notificaciones oportunas de citas confirmadas, vacunas y más.</p>
@@ -145,15 +155,10 @@
             </a>
         </div>
     </section>
-
 </main>
-
-<div id="toast" class="toast"></div>
 
 <script src="js/common.js"></script>
 <script src="js/pages.js"></script>
 
 </body>
 </html>
-
-

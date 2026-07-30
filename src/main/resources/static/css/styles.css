@@ -263,6 +263,23 @@ body {
     padding: 24px 38px;
 }
 
+/* Validación visual común para formularios */
+.campo-error {
+    border: 1.5px solid #ef4444 !important;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+    background-color: #fffafa !important;
+    border-radius: 14px;
+    padding: 8px;
+}
+
+.campo-error input,
+.campo-error select,
+.campo-error textarea {
+    border-color: transparent !important;
+    box-shadow: none !important;
+    background: transparent;
+}
+
 /* RESPONSIVE */
 
 @media (max-width: 1100px) {
@@ -316,236 +333,5 @@ body {
         border-radius: 28px;
     }
   
-    /*////////////////*/
-   /* =========================
-   LOGIN PAWSMATCH
-========================= */
 
-main.page-login {
-    display: grid !important;
-    grid-template-columns: 1.05fr 0.95fr !important;
-    gap: 58px !important;
-    align-items: center !important;
-    padding: 58px !important;
-    min-height: calc(100vh - 86px) !important;
-}
-
-.login-card.card {
-    background: #ffffff;
-    border: 1px solid #dbe3ea;
-    border-radius: 24px;
-    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
-    padding: 38px;
-}
-
-.section-title {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 24px;
-}
-
-.section-title i {
-    color: #0897b4;
-    font-size: 30px;
-}
-
-.section-title h1 {
-    font-size: 34px;
-    font-weight: 900;
-    color: #111827;
-    margin: 0;
-}
-
-.section-title p {
-    color: #64748b;
-    font-size: 16px;
-    margin: 0;
-}
-
-.form-login {
-    display: grid;
-    gap: 18px;
-}
-
-.form-group {
-    display: grid;
-    gap: 8px;
-}
-
-.form-group label {
-    font-weight: 800;
-    color: #475569;
-    font-size: 16px;
-}
-
-.input-icon {
-    height: 52px;
-    border: 1px solid #cbd5e1;
-    border-radius: 14px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 0 16px;
-    background: #ffffff;
-}
-
-.input-icon i {
-    color: #94a3b8;
-    font-size: 18px;
-}
-
-.input-icon input {
-    border: none;
-    outline: none;
-    width: 100%;
-    height: 100%;
-    padding: 0;
-    font-size: 16px;
-    font-family: inherit;
-    color: #111827;
-    background: transparent;
-}
-
-.input-icon:focus-within {
-    border-color: #0897b4;
-    box-shadow: 0 0 0 4px rgba(8, 151, 180, 0.12);
-}
-
-.login-options {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 16px;
-}
-
-.login-options a {
-    color: #0897b4;
-    text-decoration: none;
-    font-weight: 700;
-}
-
-.remember {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: #475569;
-    font-weight: 700;
-}
-
-.remember input {
-    width: 18px;
-    height: 18px;
-    accent-color: #0897b4;
-}
-
-.btn-full {
-    width: 100%;
-}
-
-.demo-users {
-    background: #f8fafc;
-    border: 1px dashed #dbe3ea;
-    border-radius: 14px;
-    padding: 14px 16px;
-    color: #64748b;
-}
-
-.demo-users p {
-    margin-bottom: 4px;
-    color: #111827;
-}
-
-.login-side {
-    display: grid;
-    gap: 34px;
-}
-
-.feature-list {
-    display: grid;
-    gap: 24px;
-}
-
-.feature-line {
-    display: grid;
-    grid-template-columns: 34px 1fr;
-    gap: 18px;
-    align-items: flex-start;
-}
-
-.feature-line i {
-    color: #0897b4;
-    background: #e9fbff;
-    width: 28px;
-    height: 28px;
-    border-radius: 999px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 13px;
-}
-
-.feature-line h3 {
-    font-size: 20px;
-    font-weight: 900;
-    color: #111827;
-    margin-bottom: 4px;
-}
-
-.feature-line p {
-    color: #64748b;
-    font-size: 16px;
-}
-
-.quick-box {
-    background: #fff3e8;
-    border: 1px solid #fed7aa;
-    border-radius: 22px;
-    padding: 28px;
-}
-
-.quick-box h2 {
-    color: #c2410c;
-    font-size: 24px;
-    font-weight: 900;
-    margin-bottom: 8px;
-}
-
-.quick-box h2 i {
-    margin-right: 8px;
-}
-
-.quick-box p {
-    color: #9a3412;
-    font-size: 17px;
-    margin-bottom: 18px;
-}
-
-.btn-orange {
-    background: #f45b13;
-    color: white !important;
-}
-
-.hidden {
-    display: none !important;
-}
-
-@media (max-width: 1000px) {
-    .page-login {
-        grid-template-columns: 1fr;
-        padding: 38px 28px;
-    }
-}
-
-@media (max-width: 720px) {
-    .login-card {
-        padding: 24px;
-    }
-
-    .login-options {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
-    }
-}
 }

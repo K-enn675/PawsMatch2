@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar paciente | PawsMatch</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/cita-express.css">
+    <link rel="stylesheet" href="css/recepcion-paciente.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body data-page="recepcionRegistrarPaciente">
+
+<header class="topbar">
+    <a class="brand" href="dashboard-recepcion.html">
+        <span class="brand-mark">🐾</span>
+        <span>
+            Paws Match
+            <small>Panel de recepción</small>
+        </span>
+    </a>
+
+    <nav class="nav-links">
+        <a href="dashboard-recepcion.html">
+            <i class="fa-solid fa-chart-line"></i>
+            Inicio
+        </a>
+
+        <a href="citas-recepcion.html">
+            <i class="fa-solid fa-calendar-days"></i>
+            Gestionar citas
+        </a>
+
+        <a class="active-link" href="recepcion-registrar-paciente.html">
+            <i class="fa-solid fa-user-plus"></i>
+            Registrar paciente
+        </a>
+
+        <a href="login.html" onclick="localStorage.clear()">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Salir
+        </a>
+    </nav>
+</header>
+
+<main class="appointment-page">
+
+    <section class="appointment-header">
+        <h1>Registrar paciente</h1>
+        <p>
+            Captura los datos del cliente y su mascota para crear un paciente nuevo con cuenta
+            y registrar un expediente inicial desde recepción.
+        </p>
+    </section>
+
+    <section class="reception-patient-layout">
+
+        <article class="appointment-card">
+            <div class="form-section-heading">
+                <i class="fa-solid fa-user"></i>
+                <div>
+                    <h2>Datos del dueño</h2>
+                    <p>Información de contacto del cliente o responsable de la mascota.</p>
+                </div>
+            </div>
+
+            <form id="registrar-paciente-form" class="appointment-form" novalidate>
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="nombreDueno">Nombre completo del dueño *</label>
+                        <input
+                            type="text"
+                            id="nombreDueno"
+                            name="nombreDueno"
+                            placeholder="Juan Pérez López"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telefono">Teléfono *</label>
+                        <input
+                            type="tel"
+                            id="telefono"
+                            name="telefono"
+                            placeholder="81 1234 5678"
+                            inputmode="numeric"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="correo">Correo electrónico *</label>
+                        <input
+                            type="email"
+                            id="correo"
+                            name="correo"
+                            placeholder="cliente@correo.com"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-divider">
+                        <span>
+                            <i class="fa-solid fa-paw"></i>
+                            Datos de la mascota
+                        </span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nombreMascota">Nombre de la mascota *</label>
+                        <input
+                            type="text"
+                            id="nombreMascota"
+                            name="nombreMascota"
+                            placeholder="Rocky"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="especie">Especie *</label>
+                        <input
+                            type="text"
+                            id="especie"
+                            name="especie"
+                            placeholder="Ej. Perro, Gato, Conejo"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="raza">Raza</label>
+                        <input
+                            type="text"
+                            id="raza"
+                            name="raza"
+                            placeholder="Golden Retriever"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edad">Edad aproximada *</label>
+                        <input
+                            type="number"
+                            id="edad"
+                            name="edad"
+                            min="0"
+                            placeholder="3"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group form-group-wide">
+                        <label for="observaciones">Observaciones iniciales *</label>
+                        <textarea
+                            id="observaciones"
+                            name="observaciones"
+                            rows="4"
+                            placeholder="Ej. Paciente nuevo, posible alergia, comportamiento nervioso, seguimiento pendiente..."
+                            required
+                        ></textarea>
+                    </div>
+
+                </div>
+
+                <div id="registrar-paciente-message" class="hidden" aria-live="polite"></div>
+
+                <div class="form-actions">
+                    <button type="reset" class="btn btn-secondary">
+                        Limpiar
+                    </button>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        Guardar paciente
+                    </button>
+                </div>
+            </form>
+        </article>
+
+        <aside class="appointment-side">
+
+            <article class="info-card info-card-highlight">
+                <div class="info-icon">
+                    <i class="fa-solid fa-circle-info"></i>
+                </div>
+
+                <div>
+                    <h3>Registro desde recepción</h3>
+                    <p>
+                        Esta pantalla permite dar de alta pacientes con cuenta nueva y
+                        registrar su expediente inicial desde la recepción.
+                    </p>
+                </div>
+            </article>
+
+            <article class="info-card">
+                <div class="info-icon">
+                    <i class="fa-solid fa-folder-open"></i>
+                </div>
+
+                <div>
+                    <h3>Expediente inicial</h3>
+                    <p>
+                        Al registrar la mascota, el sistema puede preparar un expediente
+                        clínico base para que el veterinario lo consulte después.
+                    </p>
+                </div>
+            </article>
+
+            <article class="info-card">
+                <div class="info-icon">
+                    <i class="fa-solid fa-calendar-plus"></i>
+                </div>
+
+                <div>
+                    <h3>Siguiente paso</h3>
+                    <p>
+                        Después de registrar al paciente, recepción puede crear o confirmar
+                        una cita desde la sección de gestión de citas.
+                    </p>
+                </div>
+            </article>
+
+        </aside>
+
+    </section>
+
+</main>
+
+<script src="js/pages.js"></script>
+</body>
+</html>

@@ -1,41 +1,406 @@
-<section class="card">
-    <h2>Nuevo usuario</h2>
-    <form id="user-form" class="form-grid" method="POST" action="/usuarios">
-        <div class="form-group"><label>Nombre</label><input name="nombre" required></div>
-        <div class="form-group"><label>Correo</label><input name="correo" type="email" required></div>
-        <div class="form-group"><label>Contraseña</label><input name="password" type="password" required></div>
-        <div class="form-group"><label>Rol</label>
-            <select name="rol" required>
-                <option value="Administrador">Administrador</option>
-                <option value="Recepcionista">Recepcionista</option>
-                <option value="Veterinario">Veterinario</option>
-                <option value="Cliente">Cliente</option>
-            </select>
-        </div>
-        <div class="form-group full">
-            <button class="btn btn-primary" type="submit">Registrar usuario</button>
-        </div>
-    </form>
-</section>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuarios del sistema | PawsMatch</title>
 
-<section style="margin-top:18px">
-    <div class="table-wrap">
-        <table>
-            <thead>
-                <tr><th>ID</th><th>Nombre</th><th>Correo</th><th>Rol</th></tr>
-            </thead>
-            <tbody id="users-body">
-                <!-- Ejemplo dinámico -->
-                <!--
-                <tr>
-                    <td>5</td>
-                    <td>Ana López</td>
-                    <td>ana@paws.com</td>
-                    <td>Veterinario</td>
-                </tr>
-                -->
-            </tbody>
-        </table>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/usuarios-admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body data-page="adminUsuarios">
+
+<header class="topbar">
+    <a class="brand" href="dashboard-admin.html">
+        <span class="brand-mark">🐾</span>
+        <span>
+            Paws Match
+            <small>Panel administrativo</small>
+        </span>
+    </a>
+
+    <nav class="nav-links">
+        <a href="dashboard-admin.html">
+            <i class="fa-solid fa-chart-line"></i>
+            Inicio
+        </a>
+
+        <a class="active-link" href="usuarios-admin.html">
+            <i class="fa-solid fa-users-gear"></i>
+            Usuarios
+        </a>
+
+        <a href="reportes-admin.html">
+            <i class="fa-solid fa-chart-pie"></i>
+            Reportes
+        </a>
+
+        <a href="login.html" onclick="localStorage.clear()">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Salir
+        </a>
+    </nav>
+</header>
+
+<main class="users-admin-page">
+
+    <section class="users-heading">
+        <div>
+            <h1>Gestión de usuarios</h1>
+            <p>
+                Administra las cuentas del personal que opera el sistema:
+                administradores, recepcionistas y veterinarios.
+            </p>
+        </div>
+    </section>
+
+    <section class="users-summary">
+        <article class="summary-card">
+            <div class="summary-icon">
+                <i class="fa-solid fa-users"></i>
+            </div>
+
+            <div>
+                <p>Total usuarios</p>
+                <strong>8</strong>
+                <small>Personal registrado</small>
+            </div>
+        </article>
+
+        <article class="summary-card">
+            <div class="summary-icon">
+                <i class="fa-solid fa-headset"></i>
+            </div>
+
+            <div>
+                <p>Recepcionistas</p>
+                <strong>3</strong>
+                <small>Área de atención</small>
+            </div>
+        </article>
+
+        <article class="summary-card">
+            <div class="summary-icon">
+                <i class="fa-solid fa-user-doctor"></i>
+            </div>
+
+            <div>
+                <p>Veterinarios</p>
+                <strong>4</strong>
+                <small>Personal clínico</small>
+            </div>
+        </article>
+
+        <article class="summary-card">
+            <div class="summary-icon">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+
+            <div>
+                <p>Administradores</p>
+                <strong>1</strong>
+                <small>Control del sistema</small>
+            </div>
+        </article>
+    </section>
+
+    <div id="registro-admin-message" class="module-alert" role="status" hidden>
+        <i class="alert-icon fa-solid fa-circle-check" aria-hidden="true"></i>
+        <span>Usuario registrado correctamente</span>
+        <button class="alert-close" type="button" aria-label="Cerrar mensaje">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
     </div>
-</section>
 
+    <section class="users-layout">
+
+        <article class="users-form-panel">
+            <div class="panel-title">
+                <h2>Registrar usuario</h2>
+                <p>Agrega una cuenta para personal autorizado.</p>
+            </div>
+
+            <form id="usuario-admin-form" class="user-form" action="/admin/usuarios/registro" method="post" novalidate>
+                <div id="usuario-form-error" class="form-error-summary" role="alert" hidden>
+                    <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                    <span></span>
+                </div>
+                <div class="form-group">
+                    <label for="nombre">Nombre completo *</label>
+                    <input
+                        type="text"
+                        id="nombre"
+                        name="nombre"
+                        placeholder="Nombre completo"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="correo">Correo electrónico *</label>
+                    <input
+                        type="email"
+                        id="correo"
+                        name="correo"
+                        placeholder="usuario@paws.com"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="rol">Rol del sistema *</label>
+                    <select id="rol" name="rol" required>
+                        <option value="">Selecciona un rol</option>
+                        <option value="Recepcionista">Recepcionista</option>
+                        <option value="Veterinario">Veterinario</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Contraseña temporal *</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Contraseña inicial"
+                        minlength="6"
+                        required
+                    >
+                </div>
+
+                <div class="form-actions">
+                    <button type="reset" class="btn btn-secondary">
+                        Limpiar
+                    </button>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        Guardar usuario
+                    </button>
+                </div>
+            </form>
+        </article>
+
+        <article class="users-table-panel">
+            <div class="panel-title panel-title-row">
+                <div>
+                    <h2>Usuarios registrados</h2>
+                    <p>Listado de cuentas activas del sistema.</p>
+                </div>
+
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input
+                        id="users-search"
+                        type="search"
+                        placeholder="Buscar usuario..."
+                        aria-label="Buscar usuarios por nombre, correo, rol o estado"
+                        autocomplete="off"
+                    >
+                </div>
+            </div>
+
+            <div class="users-table-wrapper">
+                <table class="users-table">
+                    <thead>
+                        <tr>
+                            <th>Usuario</th>
+                            <th>Correo</th>
+                            <th>Rol</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="users-body">
+                        <tr>
+                            <td colspan="5" class="table-empty-state">
+                                Cargando usuarios...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </article>
+
+    </section>
+
+</main>
+
+<div id="delete-user-modal" class="delete-modal" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title" hidden>
+    <div class="delete-modal-card">
+        <div class="delete-modal-icon" aria-hidden="true">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <h2 id="delete-modal-title">¿Seguro que deseas eliminar este usuario?</h2>
+        <p>Esta acción eliminará el usuario seleccionado del sistema.</p>
+        <div class="delete-modal-actions">
+            <button id="cancel-delete" class="btn btn-secondary" type="button">Cancelar</button>
+            <form id="confirm-delete-form" method="post">
+                <button class="btn btn-danger" type="submit">Sí, eliminar</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="js/pages.js"></script>
+<script>
+    const status = new URLSearchParams(window.location.search).get("status");
+    const statusMessage = document.getElementById("registro-admin-message");
+    const statusIcon = statusMessage.querySelector(".alert-icon");
+    let messageTimer;
+
+    function showModuleMessage(text, type = "success") {
+        clearTimeout(messageTimer);
+        statusMessage.querySelector("span").textContent = text;
+        statusMessage.className = `module-alert alert-${type}`;
+        statusIcon.className = type === "success"
+            ? "alert-icon fa-solid fa-circle-check"
+            : "alert-icon fa-solid fa-circle-exclamation";
+        statusMessage.hidden = false;
+        messageTimer = setTimeout(() => {
+            statusMessage.hidden = true;
+        }, 6000);
+    }
+
+    if (status === "registrado") {
+        showModuleMessage("Usuario registrado correctamente");
+    } else if (status === "correo-duplicado") {
+        showModuleMessage("El correo ya está registrado.", "error");
+    } else if (status === "password-corta") {
+        showModuleMessage("La contraseña debe tener al menos 6 caracteres.", "error");
+    } else if (status === "rol-invalido") {
+        showModuleMessage("Selecciona un rol administrativo válido.", "error");
+    } else if (status === "actualizado") {
+        showModuleMessage("Usuario actualizado correctamente");
+    } else if (status === "eliminado") {
+        showModuleMessage("Usuario eliminado correctamente");
+    } else if (status === "no-existe") {
+        showModuleMessage("El usuario no existe o ya fue eliminado.", "error");
+    } else if (status === "registros-asociados") {
+        showModuleMessage(
+            "No se puede eliminar este usuario porque tiene registros asociados.",
+            "error"
+        );
+    }
+
+    if (status) {
+        window.history.replaceState({}, document.title, "/usuarios-admin.html");
+    }
+
+    statusMessage.querySelector(".alert-close").addEventListener("click", () => {
+        clearTimeout(messageTimer);
+        statusMessage.hidden = true;
+    });
+
+    const userForm = document.getElementById("usuario-admin-form");
+    const userFormError = document.getElementById("usuario-form-error");
+    const allowedRoles = new Set(["Recepcionista", "Veterinario"]);
+
+    function clearFieldError(field) {
+        field.classList.remove("is-invalid");
+        field.closest(".form-group")?.querySelector(".field-error")?.remove();
+    }
+
+    function setFieldError(field, text) {
+        clearFieldError(field);
+        field.classList.add("is-invalid");
+        const error = document.createElement("small");
+        error.className = "field-error";
+        error.textContent = text;
+        field.closest(".form-group")?.appendChild(error);
+    }
+
+    function showFormError(text) {
+        userFormError.querySelector("span").textContent = text;
+        userFormError.hidden = false;
+    }
+
+    userForm.addEventListener("submit", event => {
+        const fields = {
+            nombre: document.getElementById("nombre"),
+            correo: document.getElementById("correo"),
+            rol: document.getElementById("rol"),
+            password: document.getElementById("password")
+        };
+
+        Object.values(fields).forEach(clearFieldError);
+        userFormError.hidden = true;
+
+        const emptyFields = Object.values(fields).filter(field => !field.value.trim());
+        emptyFields.forEach(field => setFieldError(field, "Este campo es obligatorio."));
+
+        if (emptyFields.length) {
+            event.preventDefault();
+            showFormError("Completa todos los campos obligatorios.");
+            emptyFields[0].focus();
+            return;
+        }
+
+        if (!fields.correo.checkValidity()) {
+            event.preventDefault();
+            setFieldError(fields.correo, "Ingresa un correo electrónico válido.");
+            showFormError("Ingresa un correo electrónico válido.");
+            fields.correo.focus();
+            return;
+        }
+
+        if (!allowedRoles.has(fields.rol.value)) {
+            event.preventDefault();
+            setFieldError(fields.rol, "Selecciona un rol permitido.");
+            showFormError("Rol no permitido para registro administrativo.");
+            fields.rol.focus();
+            return;
+        }
+
+        if (fields.password.value.length < 6) {
+            event.preventDefault();
+            setFieldError(fields.password, "La contraseña temporal debe tener al menos 6 caracteres.");
+            showFormError("La contraseña temporal debe tener al menos 6 caracteres.");
+            fields.password.focus();
+        }
+    });
+
+    userForm.querySelectorAll("input, select").forEach(field => {
+        const eventName = field.tagName === "SELECT" ? "change" : "input";
+        field.addEventListener(eventName, () => {
+            clearFieldError(field);
+            if (!userForm.querySelector(".is-invalid")) {
+                userFormError.hidden = true;
+            }
+        });
+    });
+
+    userForm.addEventListener("reset", () => {
+        userForm.querySelectorAll(".is-invalid").forEach(clearFieldError);
+        userFormError.hidden = true;
+    });
+
+    const deleteModal = document.getElementById("delete-user-modal");
+    const confirmDeleteForm = document.getElementById("confirm-delete-form");
+
+    document.getElementById("users-body").addEventListener("click", event => {
+        const deleteButton = event.target.closest("[data-delete-url]");
+        if (!deleteButton) return;
+
+        confirmDeleteForm.action = deleteButton.dataset.deleteUrl;
+        deleteModal.hidden = false;
+    });
+
+    document.getElementById("cancel-delete").addEventListener("click", () => {
+        deleteModal.hidden = true;
+        confirmDeleteForm.removeAttribute("action");
+    });
+
+    deleteModal.addEventListener("click", event => {
+        if (event.target === deleteModal) {
+            deleteModal.hidden = true;
+            confirmDeleteForm.removeAttribute("action");
+        }
+    });
+
+</script>
+</body>
+</html>

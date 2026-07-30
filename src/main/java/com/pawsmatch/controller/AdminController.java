@@ -53,6 +53,36 @@ public class AdminController {
         return adminService.reportes();
     }
 
+    @GetMapping("/actividad-reciente")
+    public List<Map<String, Object>> actividadReciente(HttpSession session) {
+        sessionGuard.requireRole(session, RolUsuario.Administrador);
+        return adminService.actividadReciente();
+    }
+
+    @GetMapping("/dashboard/metricas")
+    public Map<String, Long> metricasDashboard(HttpSession session) {
+        sessionGuard.requireRole(session, RolUsuario.Administrador);
+        return adminService.metricasDashboard();
+    }
+
+    @GetMapping("/supervision/recepcion")
+    public Map<String, Object> supervisionRecepcion(HttpSession session) {
+        sessionGuard.requireRole(session, RolUsuario.Administrador);
+        return adminService.supervisionRecepcion();
+    }
+
+    @GetMapping("/supervision/veterinaria")
+    public Map<String, Object> supervisionVeterinaria(HttpSession session) {
+        sessionGuard.requireRole(session, RolUsuario.Administrador);
+        return adminService.supervisionVeterinaria();
+    }
+
+    @GetMapping("/reportes/datos/{tipo}")
+    public Map<String, Object> datosReporte(@PathVariable String tipo, HttpSession session) {
+        Usuario administrador = sessionGuard.requireRole(session, RolUsuario.Administrador);
+        return adminService.datosReporte(tipo, administrador);
+    }
+
     @PostMapping("/reportes")
     public Map<String, Object> crearReporte(
             @Valid @RequestBody ReporteRequest request,

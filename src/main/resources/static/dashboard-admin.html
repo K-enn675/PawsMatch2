@@ -1,20 +1,206 @@
-<section class="grid grid-3">
-    <article class="card metric">
-        <div class="metric-label">Citas de hoy</div>
-        <div id="metric-citas" class="metric-value">0</div>
-        <small id="metric-proxima">Próxima: --</small>
-    </article>
-    <article class="card metric">
-        <div class="metric-label">Pacientes registrados</div>
-        <div id="metric-pacientes" class="metric-value">0</div>
-        <small id="metric-pacientes-extra">+0 este mes</small>
-    </article>
-    <!-- demás métricas igual, con IDs -->
-</section>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Administrador | PawsMatch</title>
 
-<h2>Actividad reciente</h2>
-<table class="activity-table" id="activity-table">
-    <tbody></tbody>
-</table>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard-admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
 
+<body data-page="adminDashboard">
 
+<header class="topbar">
+    <a class="brand" href="dashboard-admin.html">
+        <span class="brand-mark">🐾</span>
+        <span>
+            Paws Match
+            <small>Panel administrativo</small>
+        </span>
+    </a>
+
+    <nav class="nav-links">
+        <a class="active-link" href="dashboard-admin.html">
+            <i class="fa-solid fa-chart-line"></i>
+            Inicio
+        </a>
+
+        <a href="usuarios-admin.html">
+            <i class="fa-solid fa-users-gear"></i>
+            Usuarios
+        </a>
+
+        <a href="reportes-admin.html">
+            <i class="fa-solid fa-chart-pie"></i>
+            Reportes
+        </a>
+
+        <a href="login.html" onclick="localStorage.clear()">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Salir
+        </a>
+    </nav>
+</header>
+
+<main class="admin-dashboard-page">
+
+    <section class="admin-welcome">
+        <div>
+            <h1 id="dashboard-welcome-title">Bienvenido de vuelta</h1>
+            <p>
+                Supervisa la operación general de la clínica, administra usuarios del sistema
+                y consulta reportes para apoyar la toma de decisiones.
+            </p>
+        </div>
+
+    </section>
+
+    <section class="admin-stats">
+        <article class="admin-stat-card">
+            <div class="stat-icon">
+                <i class="fa-solid fa-calendar-check"></i>
+            </div>
+
+            <div>
+                <p>Citas del día</p>
+                <strong id="admin-metric-citas">0</strong>
+                <small>Actividad programada para hoy</small>
+            </div>
+        </article>
+
+        <article class="admin-stat-card">
+            <div class="stat-icon">
+                <i class="fa-solid fa-paw"></i>
+            </div>
+
+            <div>
+                <p>Pacientes registrados</p>
+                <strong id="admin-metric-pacientes">0</strong>
+                <small>Mascotas dadas de alta</small>
+            </div>
+        </article>
+
+        <article class="admin-stat-card">
+            <div class="stat-icon">
+                <i class="fa-solid fa-user-doctor"></i>
+            </div>
+
+            <div>
+                <p>Veterinarios activos</p>
+                <strong id="admin-metric-veterinarios">0</strong>
+                <small>Personal clínico disponible</small>
+            </div>
+        </article>
+
+        <article class="admin-stat-card">
+            <div class="stat-icon">
+                <i class="fa-solid fa-file-lines"></i>
+            </div>
+
+            <div>
+                <p>Reportes generados</p>
+                <strong id="admin-metric-reportes">0</strong>
+                <small>Resumen del mes actual</small>
+            </div>
+        </article>
+    </section>
+
+    <section class="admin-main-grid">
+
+        <div class="admin-left-column">
+            <article class="admin-panel">
+                <div class="panel-title">
+                    <h2>Acciones administrativas</h2>
+                    <p>Funciones principales del administrador.</p>
+                </div>
+
+                <div class="admin-actions-grid">
+                    <a href="usuarios-admin.html" class="admin-action-card">
+                        <i class="fa-solid fa-users-gear"></i>
+                        <span>Gestionar usuarios</span>
+                        <small>Administra recepcionistas, veterinarios y administradores.</small>
+                    </a>
+
+                    <a href="reportes-admin.html" class="admin-action-card">
+                        <i class="fa-solid fa-chart-column"></i>
+                        <span>Ver reportes</span>
+                        <small>Consulta reportes de citas, pacientes y actividad clínica.</small>
+                    </a>
+
+                    <a href="supervision-recepcion-admin.html" class="admin-action-card">
+                        <i class="fa-solid fa-headset"></i>
+                        <span>Supervisar recepción</span>
+                        <small>Revisa el flujo de citas y solicitudes atendidas.</small>
+                    </a>
+
+                    <a href="supervision-veterinaria-admin.html" class="admin-action-card">
+                        <i class="fa-solid fa-stethoscope"></i>
+                        <span>Supervisar veterinaria</span>
+                        <small>Consulta actividad clínica y expedientes atendidos.</small>
+                    </a>
+                </div>
+            </article>
+
+            <aside class="admin-side-panel">
+                <article class="info-box info-box-blue">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <div>
+                        <h3>Rol del administrador</h3>
+                        <p>
+                            El administrador no registra pacientes directamente. Su función principal
+                            es supervisar, gestionar usuarios y analizar reportes.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="info-box">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <div>
+                        <h3>Registro de pacientes</h3>
+                        <p>
+                            El alta de pacientes y mascotas pertenece al área de recepción,
+                            porque atiende solicitudes, llamadas y citas presenciales.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="info-box">
+                    <i class="fa-solid fa-lock"></i>
+                    <div>
+                        <h3>Seguridad del sistema</h3>
+                        <p>
+                            Los usuarios deben tener rol definido para acceder únicamente
+                            a las funciones correspondientes.
+                        </p>
+                    </div>
+                </article>
+            </aside>
+        </div>
+
+        <article class="admin-panel activity-panel">
+            <div class="panel-title panel-title-row">
+                <div>
+                    <h2>Actividad reciente</h2>
+                    <p>Últimos movimientos registrados en el sistema.</p>
+                </div>
+
+                <a href="reportes-admin.html" class="btn btn-primary">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    Ver reportes
+                </a>
+            </div>
+
+            <div id="admin-activity-list" class="activity-list">
+                <div class="activity-empty">Cargando actividad reciente...</div>
+            </div>
+        </article>
+
+    </section>
+
+</main>
+
+<script src="js/pages.js"></script>
+</body>
+</html>

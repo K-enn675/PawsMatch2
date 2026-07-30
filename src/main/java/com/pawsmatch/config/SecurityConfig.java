@@ -18,17 +18,24 @@ public class SecurityConfig {
                     "/index.html",
                     "/login.html",
                     "/cita-express.html",
+
                     "/citas-cliente.html",
                     "/citas-recepcion.html",
+
                     "/dashboard-admin.html",
                     "/dashboard-cliente.html",
                     "/dashboard-recepcion.html",
                     "/dashboard-veterinario.html",
+
                     "/expediente-veterinario.html",
                     "/mascotas-cliente.html",
                     "/pacientes-veterinario.html",
                     "/reportes-admin.html",
                     "/usuarios-admin.html",
+
+                    "/auth/**",
+                    "/api/**",
+
                     "/css/**",
                     "/js/**",
                     "/img/**",

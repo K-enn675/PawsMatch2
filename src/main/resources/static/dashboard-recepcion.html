@@ -3,38 +3,187 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard recepción | PawsMatch</title>
-   <link rel="stylesheet" href="css/styles.css">
-</head>
-<body data-page="recepcionDashboard">
-<header class="topbar">
-    <a class="brand" href="index.html">
-        <span class="brand-mark">🐾</span>
-        <span>PawsMatch<small>Gestión veterinaria</small></span>
-    </a>
-    <nav class="nav-links">
-<a href="/dashboard-recepcion.html">Dashboard</a>
-<a href="/citas-recepcion.html">Gestión de citas</a>
-<button onclick="logout()">Cerrar sesión</button>
-</nav>
-</header>
-<main class="container">
+    <title>Dashboard Recepción | PawsMatch</title>
 
-<div class="page-header"><div><h1>Panel de recepción</h1><p>Bienvenido, <span data-user-name></span>.</p></div></div>
-<div id="page-message" class="hidden"></div>
-<section class="grid grid-3">
-    <article class="card metric"><div class="metric-label">Total de citas</div><div id="metric-total" class="metric-value">0</div></article>
-    <article class="card metric"><div class="metric-label">Solicitudes pendientes</div><div id="metric-pending" class="metric-value">0</div></article>
-    <article class="card metric"><div class="metric-label">Citas confirmadas</div><div id="metric-confirmed" class="metric-value">0</div></article>
-</section>
-<a class="card role-card" style="margin-top:18px" href="/citas-recepcion.html">
-    <h2>Administrar agenda</h2>
-    <p>Aceptar, rechazar, reagendar, cancelar y asignar veterinarios.</p>
-</a>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard-recepcion.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body data-page="recepcionDashboard">
+
+<header class="topbar">
+    <a class="brand" href="dashboard-recepcion.html">
+        <span class="brand-mark">🐾</span>
+        <span>
+            Paws Match
+            <small>Panel de recepción</small>
+        </span>
+    </a>
+
+    <nav class="nav-links">
+        <a class="active-link" href="dashboard-recepcion.html">
+            <i class="fa-solid fa-chart-line"></i>
+            Inicio
+        </a>
+
+        <a href="citas-recepcion.html">
+            <i class="fa-solid fa-calendar-days"></i>
+            Gestionar citas
+        </a>
+
+        <a href="recepcion-registrar-paciente.html">
+            <i class="fa-solid fa-user-plus"></i>
+            Registrar paciente
+        </a>
+
+        <a href="login.html" onclick="localStorage.clear()">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Salir
+        </a>
+    </nav>
+</header>
+
+<main class="reception-page">
+
+    <section class="reception-welcome">
+        <div>
+            <h1 id="dashboard-welcome-title">Bienvenido de vuelta</h1>
+            <p>
+                Asigna citas directamente a los veterinarios desde sus agendas independientes
+                y mantén organizada la atención clínica.
+            </p>
+        </div>
+
+    </section>
+
+    <div id="recepcion-dashboard-error" class="dashboard-error-message hidden" role="alert" aria-live="assertive"></div>
+
+    <section class="reception-stats">
+        <article class="stat-card">
+            <div class="stat-icon">
+                <i class="fa-solid fa-calendar-day"></i>
+            </div>
+
+            <div>
+                <p>Citas de hoy</p>
+                <strong id="metric-total">0</strong>
+                <small>Agenda activa del día</small>
+            </div>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-icon">
+                <i class="fa-solid fa-clock"></i>
+            </div>
+
+            <div>
+                <p>Pendientes por asignar</p>
+                <strong id="metric-pending">0</strong>
+                <small>Solicitudes por revisar</small>
+            </div>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-hourglass-half"></i></div>
+            <div><p>En espera</p><strong id="metric-waiting">0</strong><small>Pacientes que ya llegaron</small></div>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-icon">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+
+            <div>
+                <p>Confirmadas</p>
+                <strong id="metric-confirmed">0</strong>
+                <small>Citas ya asignadas</small>
+            </div>
+        </article>
+    </section>
+
+    <section class="reception-grid">
+
+        <article class="panel quick-panel">
+            <div class="panel-title">
+                <h2>Acciones rápidas</h2>
+                <p>Desde aquí puedes gestionar solicitudes, registrar pacientes y revisar asignaciones pendientes.</p>
+            </div>
+
+            <div class="quick-grid">
+                <a href="citas-recepcion.html" class="quick-action">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <span>Gestionar citas</span>
+                    <small>Asignar, programar o cancelar solicitudes.</small>
+                </a>
+
+                <a href="recepcion-registrar-paciente.html" class="quick-action">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>Registrar paciente</span>
+                    <small>Alta de cliente y creación desde recepción.</small>
+                </a>
+
+                <a href="solicitudes-recepcion.html" class="quick-action quick-action-featured">
+                    <i class="fa-solid fa-inbox"></i>
+                    <span>Solicitudes por asignar</span>
+                    <small>Revisa y asigna solicitudes recibidas.</small>
+                </a>
+
+            </div>
+            <div class="quick-info-note">
+                <i class="fa-solid fa-circle-info"></i>
+                <span>Desde aquí puedes gestionar solicitudes, registrar pacientes y revisar asignaciones pendientes.</span>
+            </div>
+        </article>
+
+        <section class="panel requests-panel">
+            <div class="panel-title panel-title-row">
+                <div>
+                    <h2>Solicitudes por asignar</h2>
+                    <p>Revisa y asigna las solicitudes recibidas.</p>
+                </div>
+                <a href="solicitudes-recepcion.html">Ver todas</a>
+            </div>
+            <div id="reception-assignment-message" class="assignment-success-message hidden" role="status" aria-live="polite"></div>
+            <div class="table-wrapper">
+                <table class="reception-table requests-table">
+                    <thead><tr>
+                        <th>Solicitante</th><th>Mascota</th><th>Servicio</th><th>Hora</th>
+                        <th>Veterinario asignado</th><th>Estado</th><th>Acción</th>
+                    </tr></thead>
+                    <tbody id="reception-requests-body">
+                        <tr><td colspan="7" class="table-empty-state"><strong>Cargando solicitudes...</strong></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel today-panel">
+            <div class="panel-title panel-title-row">
+                <div>
+                    <h2>Próximas citas</h2>
+                    <p>Seguimiento de citas próximas y programadas.</p>
+                </div>
+
+                <a href="citas-recepcion.html">Ver todas</a>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="reception-table upcoming-table">
+                    <thead><tr>
+                        <th>Hora</th><th>Paciente</th><th>Mascota</th><th>Servicio</th><th>Veterinario</th><th>Estado</th>
+                    </tr></thead>
+                    <tbody id="reception-upcoming-list">
+                        <tr><td colspan="6" class="table-empty-state">No hay próximas citas registradas.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </section>
 
 </main>
-<footer class="footer">PawsMatch · Proyecto académico Sprint 2</footer>
-<script src="js/common.js"></script>
+
 <script src="js/pages.js"></script>
 </body>
 </html>

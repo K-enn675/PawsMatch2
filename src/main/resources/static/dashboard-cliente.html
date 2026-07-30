@@ -3,39 +3,239 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard cliente | PawsMatch</title>
-    <link rel="stylesheet" href="css/styles.css">
-</head>
-<body data-page="clienteDashboard">
-<header class="topbar">
-    <a class="brand" href="index.html">
-        <span class="brand-mark">🐾</span>
-        <span>PawsMatch<small>Gestión veterinaria</small></span>
-    </a>
-    <nav class="nav-links">
-<a href="/dashboard-cliente.html">Dashboard</a>
-<a href="/mascotas-cliente.html">Mis mascotas</a>
-<a href="/citas-cliente.html">Mis citas</a>
-<button onclick="logout()">Cerrar sesión</button>
-</nav>
-</header>
-<main class="container">
+    <title>Dashboard Cliente | PawsMatch</title>
 
-<div class="page-header"><div><h1>Mi espacio PawsMatch</h1><p>Hola, <span data-user-name></span>.</p></div></div>
-<div id="page-message" class="hidden"></div>
-<section class="grid grid-3">
-    <article class="card metric"><div class="metric-label">Mascotas</div><div id="metric-pets" class="metric-value">0</div></article>
-    <article class="card metric"><div class="metric-label">Citas registradas</div><div id="metric-citas" class="metric-value">0</div></article>
-    <article class="card metric"><div class="metric-label">Pendientes</div><div id="metric-pending" class="metric-value">0</div></article>
-</section>
-<section class="grid grid-2" style="margin-top:18px">
-    <a class="card role-card" href="/mascotas-cliente.html"><h2>Mis mascotas</h2><p>Registra y consulta tus mascotas.</p></a>
-    <a class="card role-card" href="/citas-cliente.html"><h2>Mis citas</h2><p>Solicita y consulta el estado de tus citas.</p></a>
-</section>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard-cliente.css">
+    <link rel="stylesheet" href="css/cliente.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body data-page="clienteDashboard">
+
+<header class="topbar">
+    <a class="brand" href="dashboard-cliente.html">
+        <span class="brand-mark">🐾</span>
+        <span>
+            Paws Match
+            <small>Panel del cliente</small>
+        </span>
+    </a>
+
+    <nav class="nav-links">
+        <a class="active-link" href="dashboard-cliente.html">
+            <i class="fa-solid fa-chart-line"></i>
+            Dashboard
+        </a>
+
+        <a href="mascotas-cliente.html">
+            <i class="fa-solid fa-paw"></i>
+            Mis mascotas
+        </a>
+
+        <a href="citas-cliente.html">
+            <i class="fa-solid fa-calendar-check"></i>
+            Solicitar cita
+        </a>
+
+        <a href="login.html" onclick="localStorage.clear()">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Salir
+        </a>
+    </nav>
+</header>
+
+<main class="client-dashboard-page">
+
+    <section class="client-welcome">
+        <div>
+            <h1 id="dashboard-welcome-title">Bienvenido de vuelta</h1>
+            <p>
+                Desde aquí puedes registrar tus mascotas, solicitar citas
+                y consultar el seguimiento de tus solicitudes.
+            </p>
+        </div>
+
+    </section>
+
+    <div
+        id="cliente-dashboard-message"
+        class="client-feedback"
+        role="status"
+        aria-live="polite"
+        hidden
+    ></div>
+
+    <section class="client-stats">
+        <article class="client-stat-card">
+            <div class="stat-icon">
+                <i class="fa-solid fa-paw"></i>
+            </div>
+
+            <div>
+                <p>Mascotas registradas</p>
+                <strong id="metric-pets">—</strong>
+                <small>Agrega tus mascotas para solicitar citas más rápido.</small>
+            </div>
+        </article>
+
+        <article class="client-stat-card">
+            <div class="stat-icon">
+                <i class="fa-solid fa-calendar-days"></i>
+            </div>
+
+            <div>
+                <p>Citas solicitadas</p>
+                <strong id="metric-citas">—</strong>
+                <small>Consulta el estado de tus próximas citas.</small>
+            </div>
+        </article>
+
+        <article class="client-stat-card">
+            <div class="stat-icon">
+                <i class="fa-solid fa-clock"></i>
+            </div>
+
+            <div>
+                <p>Pendientes de confirmar</p>
+                <strong id="metric-pending">—</strong>
+                <small>La clínica revisará tus solicitudes pendientes.</small>
+            </div>
+        </article>
+    </section>
+
+    <section class="client-main-grid">
+
+        <article class="client-panel">
+            <div class="panel-title">
+                <h2>Acciones rápidas</h2>
+                <p>Elige qué deseas hacer.</p>
+            </div>
+
+            <div class="quick-client-grid">
+                <a href="mascotas-cliente.html" class="quick-client-action">
+                    <i class="fa-solid fa-paw"></i>
+                    <span>Registrar mascota</span>
+                    <small>Agrega o consulta tus mascotas.</small>
+                </a>
+
+                <a href="citas-cliente.html" class="quick-client-action">
+                    <i class="fa-solid fa-calendar-plus"></i>
+                    <span>Solicitar cita</span>
+                    <small>Agenda una consulta para tu mascota.</small>
+                </a>
+
+                <a href="#estado-citas-cliente" class="quick-client-action">
+                    <i class="fa-solid fa-list-check"></i>
+                    <span>Ver estado de citas</span>
+                    <small>Consulta si fueron aceptadas o rechazadas.</small>
+                </a>
+            </div>
+        </article>
+
+        <aside class="client-side-panel">
+            <article class="info-box info-box-blue">
+                <i class="fa-solid fa-circle-info"></i>
+                <div>
+                    <h3>Datos de contacto</h3>
+                    <p>
+                        La clínica usará el teléfono y correo registrados en tu cuenta
+                        para confirmar tus citas.
+                    </p>
+                </div>
+            </article>
+
+            <article class="info-box">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <div>
+                    <h3>Cuidado de tus mascotas</h3>
+                    <p>
+                        Mantén actualizada la información de tus mascotas para mejorar
+                        el seguimiento clínico.
+                    </p>
+                </div>
+            </article>
+        </aside>
+
+    </section>
+
+    <section id="estado-citas-cliente" class="client-panel appointments-panel">
+        <div class="panel-title panel-title-row">
+            <div>
+                <h2>Estado de mis citas</h2>
+                <p>Seguimiento de tus solicitudes recientes.</p>
+            </div>
+
+            <a href="citas-cliente.html" class="btn btn-primary">
+                <i class="fa-solid fa-calendar-plus"></i>
+                Nueva cita
+            </a>
+        </div>
+
+        <div class="client-appointments-layout">
+            <div class="appointments-table-wrapper">
+                <table class="appointments-table">
+                <thead>
+                    <tr>
+                        <th>Mascota</th>
+                        <th>Servicio</th>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+
+                <tbody id="client-citas-body">
+                    <tr class="client-empty-row">
+                        <td colspan="5">Cargando citas...</td>
+                    </tr>
+                </tbody>
+                </table>
+            </div>
+
+            <section id="client-appointment-detail" class="client-appointment-detail">
+            <div class="client-detail-heading">
+                <div>
+                    <p>Detalle de la cita</p>
+                    <small>Consulta la información y el comentario de recepción de la cita seleccionada.</small>
+                    <span id="client-detail-status" class="client-status-badge" hidden></span>
+                </div>
+                <i class="fa-solid fa-calendar-check"></i>
+            </div>
+
+            <p id="client-detail-empty" class="client-detail-empty">
+                Selecciona una cita para ver el detalle.
+            </p>
+
+            <div id="client-detail-data" hidden>
+                <p id="client-detail-message" class="client-detail-message"></p>
+
+                <dl class="client-detail-grid">
+                    <div><dt>Folio</dt><dd id="client-detail-folio"></dd></div>
+                    <div><dt>Mascota</dt><dd id="client-detail-pet"></dd></div>
+                    <div><dt>Servicio</dt><dd id="client-detail-service"></dd></div>
+                    <div><dt>Solicitante</dt><dd id="client-detail-owner"></dd></div>
+                    <div><dt>Fecha</dt><dd id="client-detail-date"></dd></div>
+                    <div><dt>Hora</dt><dd id="client-detail-time"></dd></div>
+                </dl>
+
+                <article class="client-reception-comment">
+                    <h3>Comentario de recepción</h3>
+                    <p id="client-detail-comment"></p>
+                </article>
+
+                <a id="client-detail-new-appointment" href="citas-cliente.html" class="btn btn-primary" hidden>
+                    <i class="fa-solid fa-calendar-plus"></i>
+                    Realizar una cita nuevamente
+                </a>
+            </div>
+            </section>
+        </div>
+    </section>
 
 </main>
-<footer class="footer">PawsMatch · Proyecto académico Sprint 2</footer>
-<script src="js/common.js"></script>
+
 <script src="js/pages.js"></script>
+<script src="js/cliente.js"></script>
 </body>
 </html>

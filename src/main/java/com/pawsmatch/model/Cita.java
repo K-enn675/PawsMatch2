@@ -24,6 +24,12 @@ public class Cita {
     @Column(length = 255)
     private String motivo;
 
+    @Column(name = "folio", length = 30, unique = true)
+    private String folio;
+
+    @Column(name = "comentarioRecepcion", length = 500)
+    private String comentarioRecepcion;
+
     @Column(length = 50)
     private String estado = "Pendiente";
 
@@ -80,6 +86,22 @@ public class Cita {
         this.motivo = motivo;
     }
 
+    public String getFolio() {
+        return folio;
+    }
+
+    public void setFolio(String folio) {
+        this.folio = folio;
+    }
+
+    public String getComentarioRecepcion() {
+        return comentarioRecepcion;
+    }
+
+    public void setComentarioRecepcion(String comentarioRecepcion) {
+        this.comentarioRecepcion = comentarioRecepcion;
+    }
+
     public String getEstado() {
         return estado;
     }
@@ -120,4 +142,3 @@ public class Cita {
         this.veterinario = veterinario;
     }
 }
-

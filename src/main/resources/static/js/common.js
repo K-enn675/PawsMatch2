@@ -1,14 +1,13 @@
 // common.js
 
 // ------------------- LOGOUT -------------------
-function logout() {
-  apiFetch("/api/auth/logout", { method: "POST" })
-    .then(() => {
-      window.location.href = "/login.html";
-    })
-    .catch(() => {
-      alert("Error al cerrar sesión.");
-    });
+async function logout() {
+  try {
+    await fetch("/api/auth/logout", { method: "POST" });
+  } finally {
+    localStorage.clear();
+    window.location.href = "/login.html";
+  }
 }
 
 // ------------------- MENSAJES -------------------
@@ -78,6 +77,4 @@ function handleForm(formId, endpoint, messageId) {
     }
   });
 }
-
-
 

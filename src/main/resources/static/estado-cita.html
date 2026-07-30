@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultar estado de cita | PawsMatch</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/estado-cita.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body data-page="estadoCita">
+
+<header class="topbar">
+    <a class="brand" href="index.html">
+        <span class="brand-mark">🐾</span>
+        <span>
+            Paws Match
+            <small>Clínica Veterinaria</small>
+        </span>
+    </a>
+
+    <nav class="nav-links">
+        <a href="index.html">
+            <i class="fa-solid fa-house"></i>
+            Inicio
+        </a>
+
+        <a href="cita-express.html">
+            <i class="fa-solid fa-calendar-check"></i>
+            Solicitar cita
+        </a>
+
+        <a class="active-link" href="estado-cita.html">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Consultar estado
+        </a>
+    </nav>
+</header>
+
+<main class="status-page">
+    <section class="status-heading">
+        <span class="status-heading__icon">
+            <i class="fa-solid fa-file-circle-check"></i>
+        </span>
+        <h1>Consulta el estado de tu cita</h1>
+        <p>
+            Ingresa el folio de tu solicitud para conocer el estado actual de tu cita.
+        </p>
+    </section>
+
+    <section class="status-card">
+        <form
+            id="appointment-status-form"
+            class="status-form"
+            action="estado-cita.html"
+            method="get"
+        >
+            <label for="folio">Folio de solicitud</label>
+            <div class="status-form__controls">
+                <div class="status-form__input">
+                    <i class="fa-solid fa-hashtag"></i>
+                    <input
+                        id="folio"
+                        name="folio"
+                        type="text"
+                        placeholder="PM-CE-2026-014"
+                        autocomplete="off"
+                        spellcheck="false"
+                        required
+                    >
+                </div>
+
+                <button id="status-submit" type="submit" class="btn btn-primary">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    Consultar estado
+                </button>
+            </div>
+        </form>
+
+        <div id="status-error" class="status-error" role="alert" hidden></div>
+
+        <section
+            id="status-result"
+            class="status-result"
+            role="status"
+            aria-live="polite"
+            hidden
+        >
+            <div class="status-result__header">
+                <div>
+                    <p>Estado actual</p>
+                    <span id="status-badge" class="appointment-status status-pendiente"></span>
+                </div>
+                <i class="fa-solid fa-paw"></i>
+            </div>
+
+            <p id="status-message" class="status-result__message"></p>
+
+            <dl class="status-result__grid">
+                <div>
+                    <dt>Folio</dt>
+                    <dd id="result-folio"></dd>
+                </div>
+                <div>
+                    <dt>Mascota</dt>
+                    <dd id="result-pet"></dd>
+                </div>
+                <div>
+                    <dt>Servicio</dt>
+                    <dd id="result-service"></dd>
+                </div>
+                <div>
+                    <dt>Fecha</dt>
+                    <dd id="result-date"></dd>
+                </div>
+                <div>
+                    <dt>Hora</dt>
+                    <dd id="result-time"></dd>
+                </div>
+            </dl>
+
+            <section id="reception-comment-block" class="status-comment" hidden>
+                <h3 id="reception-comment-title">Comentario de recepción</h3>
+                <p id="reception-comment-text"></p>
+            </section>
+
+            <a id="new-appointment-button" href="cita-express.html" class="btn btn-secondary" hidden>
+                <i class="fa-solid fa-calendar-plus"></i>
+                Realiza una cita nuevamente
+            </a>
+        </section>
+    </section>
+</main>
+
+<script src="js/estado-cita.js"></script>
+</body>
+</html>

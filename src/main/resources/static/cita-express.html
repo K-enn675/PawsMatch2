@@ -1,32 +1,666 @@
-<form id="express-form" class="form-grid" method="POST" action="/citas/express">
-    <!-- Datos del dueño -->
-    <input id="propietario" name="propietario" required>
-    <input id="telefono" name="telefono" required>
-    <input id="correo" name="correo" type="email" required>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitar cita | PawsMatch</title>
 
-    <!-- Datos de la mascota -->
-    <input id="mascota" name="mascota" required>
-    <select id="especie" name="especie" required>
-        <option value="">Selecciona</option>
-        <option value="Perro">Perro</option>
-        <option value="Gato">Gato</option>
-    </select>
-    <input id="raza" name="raza">
-    <input id="edad" name="edad">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/cita-express.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body data-page="citaExpress">
 
-    <!-- Datos de la cita -->
-    <select id="servicio" name="servicio" required>
-        <option value="">Selecciona un servicio</option>
-        <option value="Consulta">Consulta general</option>
-        <option value="Vacunación">Vacunación</option>
-    </select>
-    <input id="fecha" name="fecha" type="date" required>
-    <input id="hora" name="hora" type="time" required>
-    <textarea id="comentarios" name="comentarios"></textarea>
+<header class="topbar">
+    <a class="brand" href="index.html">
+        <span class="brand-mark">🐾</span>
+        <span>
+            Paws Match
+            <small>Clínica Veterinaria</small>
+        </span>
+    </a>
 
-    <!-- Botones -->
-    <button type="reset" class="btn btn-secondary">Limpiar</button>
-    <button type="submit" class="btn btn-primary">Enviar solicitud</button>
-</form>
+    <nav class="nav-links">
+        <a href="index.html">
+            <i class="fa-solid fa-house"></i>
+            Inicio
+        </a>
 
+        <a class="active-link" href="cita-express.html">
+            <i class="fa-solid fa-calendar-check"></i>
+            Solicitar cita
+        </a>
 
+        <a class="btn btn-primary" href="login.html">
+            <i class="fa-solid fa-user"></i>
+            Iniciar sesión
+        </a>
+    </nav>
+</header>
+
+<main class="appointment-page">
+    <section class="appointment-header">
+        <h1>Solicita una cita</h1>
+        <p>
+            Completa el formulario y nuestro equipo te contactará para confirmar
+            la disponibilidad en menos de 10 minutos.
+        </p>
+    </section>
+
+    <section class="appointment-layout">
+        <!-- FORMULARIO -->
+        <article class="appointment-card">
+            <div id="appointment-error" class="appointment-error" role="alert" hidden>
+                <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+                <span>No se pudo enviar la cita. Intenta nuevamente.</span>
+            </div>
+
+            <form
+                id="guest-appointment-form"
+                class="appointment-form"
+                action="/api/citas/express"
+                method="post"
+                novalidate
+            >
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="nombreDueno">Nombre del dueño *</label>
+                        <input
+                            type="text"
+                            id="nombreDueno"
+                            name="nombreDueno"
+                            maxlength="100"
+                            placeholder="Juan Pérez López"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telefono">Teléfono *</label>
+                        <input
+                            type="tel"
+                            id="telefono"
+                            name="telefono"
+                            maxlength="20"
+                            placeholder="+52 81 1234 5678"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nombreMascota">Nombre de la mascota *</label>
+                        <input
+                            type="text"
+                            id="nombreMascota"
+                            name="nombreMascota"
+                            maxlength="100"
+                            placeholder="Rocky"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="especieRaza">Especie / Raza *</label>
+                        <input
+                            type="text"
+                            id="especieRaza"
+                            name="especieRaza"
+                            maxlength="101"
+                            placeholder="Perro - Golden Retriever"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="servicio">Servicio requerido *</label>
+                        <select id="servicio" name="servicio" required>
+                            <option value="">Selecciona un servicio</option>
+                            <option>Consulta general</option>
+                            <option>Vacunación anual</option>
+                            <option>Desparasitación</option>
+                            <option>Estética</option>
+                            <option>Urgencia menor</option>
+                            <option>Revisión médica</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fechaPreferida">Fecha preferida *</label>
+                        <input
+                            type="date"
+                            id="fechaPreferida"
+                            name="fechaPreferida"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="horaPreferida">Hora preferida *</label>
+                        <input
+                            type="time"
+                            id="horaPreferida"
+                            name="horaPreferida"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="comentarios">Comentarios adicionales</label>
+                        <textarea
+                            id="comentarios"
+                            name="comentarios"
+                            rows="4"
+                            maxlength="180"
+                            placeholder="Revisión general por decaimiento físico de dos días."
+                        ></textarea>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="reset" class="btn btn-secondary">
+                        Limpiar
+                    </button>
+
+                    <button
+                        id="open-status-consultation"
+                        type="button"
+                        class="btn btn-secondary-outline"
+                    >
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        Consultar estado
+                    </button>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        Enviar solicitud
+                    </button>
+                </div>
+            </form>
+
+            <section
+                id="appointment-success"
+                class="appointment-success"
+                role="status"
+                aria-live="polite"
+                tabindex="-1"
+                hidden
+            >
+                <div class="success-icon" aria-hidden="true">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+
+                <h2>¡Cita enviada correctamente!</h2>
+                <p class="success-description">
+                    Tu solicitud fue enviada con éxito. Nuestro equipo revisará la
+                    información y se pondrá en contacto contigo para confirmar la disponibilidad.
+                </p>
+
+                <p class="response-time">
+                    <i class="fa-solid fa-clock" aria-hidden="true"></i>
+                    Tiempo estimado de respuesta: <strong>menos de 10 minutos.</strong>
+                </p>
+
+                <div class="appointment-summary">
+                    <h3>Resumen de tu solicitud</h3>
+
+                    <dl class="summary-grid">
+                        <div>
+                            <dt>Dueño</dt>
+                            <dd id="summary-owner"></dd>
+                        </div>
+                        <div>
+                            <dt>Mascota</dt>
+                            <dd id="summary-pet"></dd>
+                        </div>
+                        <div>
+                            <dt>Servicio</dt>
+                            <dd id="summary-service"></dd>
+                        </div>
+                        <div>
+                            <dt>Fecha preferida</dt>
+                            <dd id="summary-date"></dd>
+                        </div>
+                        <div>
+                            <dt>Hora preferida</dt>
+                            <dd id="summary-time"></dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <p class="request-folio">
+                    Folio de solicitud: <strong id="request-folio">Solicitud registrada</strong>
+                </p>
+
+                <p class="success-description">
+                    Nos comunicaremos contigo para confirmar la disponibilidad.<br>
+                    También puedes consultar el estado de tu cita usando tu folio.
+                </p>
+
+                <div class="success-actions">
+                    <button id="request-another-appointment" type="button" class="btn btn-primary">
+                        <i class="fa-solid fa-calendar-plus" aria-hidden="true"></i>
+                        Solicitar otra cita
+                    </button>
+
+                    <button
+                        id="check-appointment-status"
+                        type="button"
+                        class="btn btn-secondary-outline"
+                    >
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        Consultar estado de mi cita
+                    </button>
+
+                    <a href="index.html" class="btn btn-secondary">
+                        <i class="fa-solid fa-house" aria-hidden="true"></i>
+                        Volver al inicio
+                    </a>
+                </div>
+            </section>
+        </article>
+
+        <!-- INFORMACIÓN LATERAL -->
+        <aside class="appointment-side">
+            <article class="info-card info-card-highlight">
+                <div class="info-icon">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+                <div>
+                    <h3>Horario de atención clínica</h3>
+                    <p>
+                        Lunes a Sábado de 9:00 a.m. a 8:00 p.m.
+                        Las solicitudes fuera de horario se atienden a primera hora del día siguiente.
+                    </p>
+                </div>
+            </article>
+
+            <article class="info-card">
+                <div class="info-icon">
+                    <i class="fa-solid fa-phone-volume"></i>
+                </div>
+                <div>
+                    <h3>Confirmación express</h3>
+                    <p>
+                        Nuestro personal revisará tu solicitud y se comunicará
+                        vía telefónica o por mensaje para asentar el horario de forma definitiva.
+                    </p>
+                </div>
+            </article>
+
+            <article class="info-card">
+                <div class="info-icon">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+                <div>
+                    <h3>Cuidado ético</h3>
+                    <p>
+                        Atención médica personalizada, instalaciones sanitizadas y personal veterinario certificado.
+                    </p>
+                </div>
+            </article>
+
+            <article class="info-card status-query-card" id="appointment-status-card">
+                <div class="info-icon">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <div>
+                    <h3>Consulta el estado de tu cita</h3>
+                    <p>Ingresa tu folio para revisar el estado de tu solicitud.</p>
+
+                    <form id="appointment-status-form" class="status-query-form">
+                        <div class="form-group form-group-wide">
+                            <label for="status-folio">Folio de cita</label>
+                            <input
+                                type="text"
+                                id="status-folio"
+                                name="status-folio"
+                                placeholder="PM-CE-2026-014"
+                                autocomplete="off"
+                            >
+                        </div>
+
+                        <div class="status-form-actions">
+                            <button type="submit" id="status-submit" class="btn btn-secondary-outline">
+                                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                                Consultar
+                            </button>
+                        </div>
+                    </form>
+
+                    <div id="status-error" class="appointment-error status-error" role="alert" hidden></div>
+
+                    <section
+                        id="status-result"
+                        class="status-result"
+                        role="status"
+                        aria-live="polite"
+                        hidden
+                    >
+                        <div class="status-result__header">
+                            <div>
+                                <h4>Estado de tu cita</h4>
+                                <span id="status-badge" class="appointment-status status-pendiente">Pendiente</span>
+                            </div>
+                        </div>
+
+                        <p id="status-message" class="status-result__message"></p>
+
+                        <dl class="status-result__grid">
+                            <div>
+                                <dt>Folio</dt>
+                                <dd id="result-folio"></dd>
+                            </div>
+                            <div>
+                                <dt>Mascota</dt>
+                                <dd id="result-pet"></dd>
+                            </div>
+                            <div>
+                                <dt>Servicio</dt>
+                                <dd id="result-service"></dd>
+                            </div>
+                            <div>
+                                <dt>Fecha</dt>
+                                <dd id="result-date"></dd>
+                            </div>
+                            <div>
+                                <dt>Hora</dt>
+                                <dd id="result-time"></dd>
+                            </div>
+                        </dl>
+                    </section>
+                </div>
+            </article>
+        </aside>
+    </section>
+</main>
+
+<script src="js/common.js"></script>
+<script src="js/pages.js"></script>
+<script>
+    const appointmentForm = document.getElementById("guest-appointment-form");
+    const appointmentSuccess = document.getElementById("appointment-success");
+    const appointmentError = document.getElementById("appointment-error");
+    const requestAnotherButton = document.getElementById("request-another-appointment");
+    const checkAppointmentStatusButton = document.getElementById("check-appointment-status");
+    const openStatusConsultationButton = document.getElementById("open-status-consultation");
+    const submitAppointmentButton = appointmentForm.querySelector('button[type="submit"]');
+
+    const statusForm = document.getElementById("appointment-status-form");
+    const statusFolioInput = document.getElementById("status-folio");
+    const statusSubmitButton = document.getElementById("status-submit");
+    const statusErrorBox = document.getElementById("status-error");
+    const statusResultCard = document.getElementById("status-result");
+    const statusBadge = document.getElementById("status-badge");
+    const statusMessageText = document.getElementById("status-message");
+    const statusFolioPattern = /^PM-CE-\d{4}-\d{3,}$/i;
+    let lastAppointmentFolio = "";
+
+    function formatPreferredDate(dateValue) {
+        const date = new Date(`${dateValue}T00:00:00`);
+
+        return new Intl.DateTimeFormat("es-MX", {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        }).format(date);
+    }
+
+    function splitSpeciesAndBreed(value) {
+        const parts = value
+            .split(/\s*(?:\/|-|·)\s*/, 2)
+            .map(part => part.trim());
+
+        return {
+            species: parts[0].slice(0, 50),
+            breed: (parts[1] || "").slice(0, 50)
+        };
+    }
+
+    function buildReason(service, comments) {
+        const cleanComments = comments.trim();
+        return cleanComments
+            ? `Servicio: ${service} | Comentarios: ${cleanComments}`
+            : `Servicio: ${service}`;
+    }
+
+    function showAppointmentError() {
+        appointmentError.hidden = false;
+        appointmentError.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    appointmentForm.addEventListener("submit", async event => {
+        event.preventDefault();
+
+        const formData = new FormData(appointmentForm);
+        const speciesAndBreed = splitSpeciesAndBreed(formData.get("especieRaza"));
+        const requestData = {
+            propietario: formData.get("nombreDueno").trim(),
+            telefono: formData.get("telefono").trim(),
+            mascota: formData.get("nombreMascota").trim(),
+            especie: speciesAndBreed.species,
+            raza: speciesAndBreed.breed,
+            edad: null,
+            fecha: formData.get("fechaPreferida"),
+            hora: formData.get("horaPreferida"),
+            motivo: buildReason(
+                formData.get("servicio"),
+                formData.get("comentarios")
+            )
+        };
+
+        appointmentError.hidden = true;
+        submitAppointmentButton.disabled = true;
+
+        try {
+            const response = await fetch(appointmentForm.action, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(requestData)
+            });
+            const result = await response.json();
+
+            if (!response.ok || !result.ok) {
+                throw new Error("No se pudo registrar la cita.");
+            }
+
+            document.getElementById("summary-owner").textContent = requestData.propietario;
+            document.getElementById("summary-pet").textContent = requestData.mascota;
+            document.getElementById("summary-service").textContent = formData.get("servicio");
+            document.getElementById("summary-date").textContent =
+                formatPreferredDate(requestData.fecha);
+            document.getElementById("summary-time").textContent = requestData.hora;
+            const fullFolio = typeof result.folio === "string"
+                ? result.folio
+                : "";
+            document.getElementById("request-folio").textContent =
+                fullFolio || "Solicitud registrada";
+            lastAppointmentFolio = fullFolio;
+
+            appointmentForm.hidden = true;
+            appointmentSuccess.hidden = false;
+            appointmentSuccess.focus({ preventScroll: true });
+            appointmentSuccess.scrollIntoView({ behavior: "smooth", block: "center" });
+        } catch (error) {
+            showAppointmentError();
+        } finally {
+            submitAppointmentButton.disabled = false;
+        }
+    });
+
+    requestAnotherButton.addEventListener("click", () => {
+        appointmentForm.reset();
+        appointmentError.hidden = true;
+        appointmentSuccess.hidden = true;
+        appointmentForm.hidden = false;
+        lastAppointmentFolio = "";
+        clearStatusResult();
+        document.getElementById("nombreDueno").focus();
+        appointmentForm.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    if (openStatusConsultationButton) {
+        openStatusConsultationButton.addEventListener("click", () => {
+            scrollToStatusCard();
+            statusFolioInput?.focus();
+        });
+    }
+
+    if (checkAppointmentStatusButton) {
+        checkAppointmentStatusButton.addEventListener("click", () => {
+            if (lastAppointmentFolio) {
+                statusFolioInput.value = lastAppointmentFolio;
+                consultAppointmentStatus(lastAppointmentFolio);
+            } else {
+                scrollToStatusCard();
+                statusFolioInput?.focus();
+            }
+        });
+    }
+
+    if (statusForm) {
+        statusForm.addEventListener("submit", event => {
+            event.preventDefault();
+            consultAppointmentStatus(statusFolioInput.value);
+        });
+    }
+
+    function consultAppointmentStatus(rawFolio) {
+        if (!statusForm) {
+            return;
+        }
+
+        const folio = normalizeFolio(rawFolio);
+        const match = folio.match(statusFolioPattern);
+
+        statusFolioInput.value = folio;
+        hideStatusError();
+        statusResultCard.hidden = true;
+
+        if (!folio) {
+            showStatusError("Ingresa el folio de tu cita.");
+            statusFolioInput.focus();
+            return;
+        }
+
+        if (!match) {
+            showStatusError("Ingresa un folio válido con el formato PM-CE-2026-XXX.");
+            statusFolioInput.focus();
+            return;
+        }
+
+        const originalButtonContent = statusSubmitButton?.innerHTML || "Consultando...";
+        if (statusSubmitButton) {
+            statusSubmitButton.disabled = true;
+            statusSubmitButton.innerHTML = "<i class='fa-solid fa-spinner fa-spin'></i>Consultando...";
+        }
+
+        fetch(`/api/citas/estado/folio/${encodeURIComponent(folio)}`)
+            .then(async response => {
+                const contentType = response.headers.get("content-type") || "";
+                const data = contentType.includes("application/json")
+                    ? await response.json().catch(() => null)
+                    : null;
+
+                if (!response.ok) {
+                    throw new Error(
+                        response.status === 404
+                            ? "No encontramos una cita con ese folio."
+                            : data?.message || "No se pudo consultar el estado de la cita."
+                    );
+                }
+
+                if (!data) {
+                    throw new Error("No se pudo consultar el estado de la cita.");
+                }
+
+                renderStatusResult(data, folio);
+                lastAppointmentFolio = folio;
+            })
+            .catch(error => {
+                showStatusError(error.message || "No encontramos una cita con ese folio.");
+            })
+            .finally(() => {
+                if (statusSubmitButton) {
+                    statusSubmitButton.disabled = false;
+                    statusSubmitButton.innerHTML = originalButtonContent;
+                }
+            });
+    }
+
+    function renderStatusResult(data, folio) {
+        if (!statusResultCard) {
+            return;
+        }
+
+        const estado = data.estado || "Pendiente";
+        statusBadge.className = `appointment-status ${statusClass(estado)}`;
+        statusBadge.textContent = estado;
+        statusMessageText.textContent = statusMessage(estado);
+
+        document.getElementById("result-folio").textContent = folio;
+        document.getElementById("result-pet").textContent = data.nombreMascota || data.mascota || "Sin mascota";
+        document.getElementById("result-service").textContent = data.servicio || "Sin servicio";
+        document.getElementById("result-date").textContent = formatPreferredDate(data.fecha);
+        document.getElementById("result-time").textContent = data.hora || "Sin hora";
+        statusResultCard.hidden = false;
+        statusResultCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function statusMessage(estado) {
+        return {
+            Pendiente: "Tu solicitud está en revisión. Nos pondremos en contacto contigo pronto para confirmar la disponibilidad.",
+            Confirmada: "Tu cita fue confirmada. Te esperamos en el horario indicado.",
+            Reagendada: "Tu cita fue reagendada. Revisa la nueva fecha y hora.",
+            Rechazada: "Tu solicitud fue rechazada. Puedes enviar una nueva solicitud si lo deseas."
+        }[estado] || "Consulta los datos actuales de tu solicitud.";
+    }
+
+    function statusClass(estado) {
+        return {
+            Pendiente: "status-pendiente",
+            Confirmada: "status-confirmada",
+            Reagendada: "status-reagendada",
+            Rechazada: "status-rechazada"
+        }[estado] || "status-pendiente";
+    }
+
+    function showStatusError(text) {
+        if (!statusErrorBox) {
+            return;
+        }
+        statusErrorBox.textContent = text;
+        statusErrorBox.hidden = false;
+    }
+
+    function hideStatusError() {
+        if (!statusErrorBox) {
+            return;
+        }
+        statusErrorBox.hidden = true;
+        statusErrorBox.textContent = "";
+    }
+
+    function clearStatusResult() {
+        if (!statusResultCard) {
+            return;
+        }
+        statusResultCard.hidden = true;
+        hideStatusError();
+    }
+
+    function normalizeFolio(value) {
+        return String(value || "").trim().toUpperCase();
+    }
+
+    function scrollToStatusCard() {
+        const card = document.getElementById("appointment-status-card");
+        if (card) {
+            card.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+    }
+</script>
+<script src="js/cita-express-validacion.js"></script>
+</body>
+</html>

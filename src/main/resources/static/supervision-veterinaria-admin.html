@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supervisión veterinaria | PawsMatch</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/admin-supervision.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body data-page="adminVeterinariaSupervision">
+<header class="topbar">
+    <a class="brand" href="dashboard-admin.html"><span class="brand-mark">🐾</span><span>Paws Match<small>Panel administrativo</small></span></a>
+    <nav class="nav-links">
+        <a href="dashboard-admin.html"><i class="fa-solid fa-chart-line"></i> Inicio</a>
+        <a href="usuarios-admin.html"><i class="fa-solid fa-users-gear"></i> Usuarios</a>
+        <a href="reportes-admin.html"><i class="fa-solid fa-chart-pie"></i> Reportes</a>
+        <a href="login.html" onclick="localStorage.clear()"><i class="fa-solid fa-right-from-bracket"></i> Salir</a>
+    </nav>
+</header>
+<main class="supervision-page">
+    <section class="supervision-heading">
+        <div><div class="title-line"><h1>Supervisión veterinaria</h1><span class="readonly-badge"><i class="fa-solid fa-eye"></i> Vista solo lectura</span></div>
+        <p>Consulta la actividad clínica, citas atendidas y expedientes relacionados.</p></div>
+    </section>
+    <div id="vet-supervision-error" class="supervision-error hidden" role="alert"></div>
+    <section class="supervision-stats">
+        <article><i class="fa-solid fa-calendar-check"></i><div><p>Citas clínicas de hoy</p><strong id="vet-metric-today">0</strong></div></article>
+        <article><i class="fa-solid fa-user-doctor"></i><div><p>Veterinarios activos</p><strong id="vet-metric-vets">0</strong></div></article>
+        <article><i class="fa-solid fa-stethoscope"></i><div><p>Consultas en curso</p><strong id="vet-metric-progress">0</strong></div></article>
+        <article><i class="fa-solid fa-circle-check"></i><div><p>Consultas completadas</p><strong id="vet-metric-completed">0</strong></div></article>
+    </section>
+    <section class="supervision-panel">
+        <div class="panel-heading"><h2>Actividad veterinaria</h2><p>Actividad clínica asignada para hoy.</p></div>
+        <div class="table-scroll"><table><thead><tr><th>Hora</th><th>Veterinario</th><th>Mascota</th><th>Servicio</th><th>Estado</th><th>Última actualización</th></tr></thead>
+        <tbody id="vet-activity-body"><tr><td colspan="6" class="empty-cell">No hay actividad veterinaria registrada.</td></tr></tbody></table></div>
+    </section>
+    <section class="supervision-panel">
+        <div class="panel-heading"><h2>Expedientes revisados</h2><p>Resumen clínico relacionado con las atenciones registradas.</p></div>
+        <div class="table-scroll"><table><thead><tr><th>Mascota</th><th>Propietario</th><th>Veterinario</th><th>Último diagnóstico</th><th>Última atención</th><th>Estado</th></tr></thead>
+        <tbody id="vet-records-body"><tr><td colspan="6" class="empty-cell">No hay expedientes revisados recientemente.</td></tr></tbody></table></div>
+    </section>
+</main>
+<script src="js/pages.js"></script>
+<script src="js/admin-supervision.js"></script>
+</body>
+</html>

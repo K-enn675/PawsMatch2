@@ -22,7 +22,7 @@ public class Vacuna {
     private LocalDate proximaAplicacion;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "idExpediente", nullable = false)
+    @JoinColumn(name = "idExpediente", referencedColumnName = "idExpediente", nullable = false)
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     private ExpedienteClinico expediente;
 

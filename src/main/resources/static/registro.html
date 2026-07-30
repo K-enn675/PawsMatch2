@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear cuenta | PawsMatch</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/registro.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body data-page="registroCliente">
+
+<header class="topbar">
+    <a class="brand" href="index.html">
+        <span class="brand-mark">🐾</span>
+        <span>
+            Paws Match
+            <small>Clínica Veterinaria</small>
+        </span>
+    </a>
+
+    <nav class="nav-links">
+        <a href="index.html">
+            <i class="fa-solid fa-house"></i>
+            Inicio
+        </a>
+
+        <a href="cita-express.html">
+            <i class="fa-solid fa-calendar-check"></i>
+            Solicitar cita
+        </a>
+
+        <a class="btn btn-primary" href="login.html">
+            <i class="fa-solid fa-user"></i>
+            Iniciar sesión
+        </a>
+    </nav>
+</header>
+
+<main class="page-login page-register">
+
+    <section class="login-card card register-card">
+        <div class="section-title">
+            <i class="fa-solid fa-user-plus"></i>
+
+            <div>
+                <h1>Crear cuenta</h1>
+                <p>Registra tus datos para solicitar citas más rápido.</p>
+            </div>
+        </div>
+
+        <div id="registro-message" class="hidden"></div>
+
+        <form id="registro-cliente-form" class="form-login" action="/api/usuarios/registro" method="post" novalidate>
+            <div class="form-group">
+                <label for="nombre">Nombre completo</label>
+
+                <div class="input-icon">
+                    <i class="fa-solid fa-user"></i>
+
+                    <input
+                        id="nombre"
+                        name="nombre"
+                        type="text"
+                        required
+                        placeholder="Juan Pérez López"
+                    >
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="telefono">Teléfono</label>
+
+                <div class="input-icon">
+                    <i class="fa-solid fa-phone"></i>
+
+                    <input
+                        id="telefono"
+                        name="telefono"
+                        type="tel"
+                        required
+                        placeholder="+52 81 1234 5678"
+                    >
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="correo">Correo electrónico</label>
+
+                <div class="input-icon">
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <input
+                        id="correo"
+                        name="correo"
+                        type="email"
+                        required
+                        placeholder="cliente@correo.com"
+                    >
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Contraseña</label>
+
+                <div class="input-icon">
+                    <i class="fa-solid fa-key"></i>
+
+                    <input
+                        id="password"
+                        name="password"
+                        type="password"
+                        required
+                        placeholder="Crea una contraseña"
+                    >
+                </div>
+                <p id="password-error" class="password-error hidden">
+                    La contraseña debe tener al menos 6 caracteres.
+                </p>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmarPassword">Confirmar contraseña</label>
+
+                <div class="input-icon">
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input
+                        id="confirmarPassword"
+                        name="confirmarPassword"
+                        type="password"
+                        required
+                        placeholder="Repite tu contraseña"
+                    >
+                </div>
+            </div>
+
+            <button class="btn btn-primary btn-full" type="submit">
+                Crear cuenta
+            </button>
+
+            <p class="register-link">
+                ¿Ya tienes cuenta?
+                <a href="login.html">Iniciar sesión</a>
+            </p>
+        </form>
+    </section>
+
+    <section class="login-side">
+        <div class="feature-list">
+            <div class="feature-line">
+                <i class="fa-solid fa-check"></i>
+
+                <div>
+                    <h3>Citas más rápidas</h3>
+                    <p>No tendrás que escribir tus datos cada vez que solicites una cita.</p>
+                </div>
+            </div>
+
+            <div class="feature-line">
+                <i class="fa-solid fa-check"></i>
+
+                <div>
+                    <h3>Registra tus mascotas</h3>
+                    <p>Agrega una o varias mascotas desde tu panel de cliente.</p>
+                </div>
+            </div>
+
+            <div class="feature-line">
+                <i class="fa-solid fa-check"></i>
+
+                <div>
+                    <h3>Consulta el estado de tus citas</h3>
+                    <p>Revisa si tu solicitud fue aceptada, rechazada o reagendada.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="quick-box register-info-box">
+            <h2>
+                <i class="fa-solid fa-paw"></i>
+                ¿Primera vez en PawsMatch?
+            </h2>
+
+            <p>
+                Crea tu cuenta para guardar tus datos de contacto y agilizar
+                tus próximas visitas a la clínica.
+            </p>
+
+            <a href="cita-express.html" class="btn btn-orange">
+                Solicitar cita como invitado
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <span>
+        <i class="fa-solid fa-clock"></i>
+        Lunes a Sábado 9:00 AM - 8:00 PM
+    </span>
+
+    <span>
+        © 2026 Paws Match. Todos los derechos reservados.
+    </span>
+</footer>
+
+<script src="js/pages.js"></script>
+<script>
+    const registroForm = document.getElementById("registro-cliente-form");
+    const passwordInput = document.getElementById("password");
+    const confirmPasswordInput = document.getElementById("confirmarPassword");
+    const passwordError = document.getElementById("password-error");
+    const registroMessage = document.getElementById("registro-message");
+    const registroStatus = new URLSearchParams(window.location.search).get("status");
+
+    function mostrarMensajeRegistro(texto, tipo) {
+        registroMessage.textContent = texto;
+        registroMessage.className = `registro-message registro-message-${tipo}`;
+    }
+
+    if (registroStatus === "registrado") {
+        mostrarMensajeRegistro("Usuario registrado correctamente", "success");
+    } else if (registroStatus === "password-corta") {
+        passwordError.classList.remove("hidden");
+    } else if (registroStatus === "password-no-coincide") {
+        mostrarMensajeRegistro("Las contraseñas no coinciden.", "error");
+    } else if (registroStatus === "correo-duplicado") {
+        mostrarMensajeRegistro("El correo ya está registrado.", "error");
+    } else if (registroStatus === "telefono-invalido") {
+        mostrarMensajeRegistro("Ingresa un teléfono válido.", "error");
+    }
+
+    if (registroStatus) {
+        window.history.replaceState({}, document.title, "/registro.html");
+    }
+
+    passwordInput.addEventListener("input", () => {
+        if (passwordInput.value.length >= 6) {
+            passwordError.classList.add("hidden");
+        }
+    });
+
+    registroForm.addEventListener("submit", event => {
+        if (passwordInput.value.length < 6) {
+            event.preventDefault();
+            passwordError.classList.remove("hidden");
+            passwordInput.focus();
+        } else if (passwordInput.value !== confirmPasswordInput.value) {
+            event.preventDefault();
+            mostrarMensajeRegistro("Las contraseñas no coinciden.", "error");
+            confirmPasswordInput.focus();
+        }
+    });
+</script>
+<script src="js/registro.js"></script>
+</body>
+</html>

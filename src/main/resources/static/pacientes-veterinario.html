@@ -1,26 +1,85 @@
-<div class="table-wrap">
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Mascota</th>
-                <th>Especie</th>
-                <th>Propietario</th>
-                <th>Expediente</th>
-            </tr>
-        </thead>
-        <tbody id="patients-body">
-            <!-- Ejemplo de fila dinámica -->
-            <!--
-            <tr>
-                <td>15</td>
-                <td>Max</td>
-                <td>Perro</td>
-                <td>Juan Pérez</td>
-                <td><a href="/expediente-veterinario.html?idMascota=15">Ver expediente</a></td>
-            </tr>
-            -->
-        </tbody>
-    </table>
-</div>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pacientes | PawsMatch</title>
+    <link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/pacientes-veterinario.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body data-page="veterinarioPacientesFunctional">
+<header class="topbar">
+    <a class="brand" href="dashboard-veterinario.html"><span class="brand-mark">🐾</span><span>Paws Match<small>Gestión Veterinaria</small></span></a>
+    <nav class="nav-links">
+        <a href="dashboard-veterinario.html"><i class="fa-solid fa-chart-line"></i> Inicio</a>
+        <a href="citas-veterinario.html"><i class="fa-solid fa-calendar-days"></i> Citas</a>
+        <a class="active-link" href="pacientes-veterinario.html"><i class="fa-solid fa-address-card"></i> Pacientes</a>
+        <a href="login.html" onclick="localStorage.clear()"><i class="fa-solid fa-right-from-bracket"></i> Salir</a>
+    </nav>
+</header>
+<main class="patients-page">
+    <section class="patients-header"><h1>Expediente clínico de pacientes</h1><p>Administra el historial clínico de los pacientes relacionados con tus citas.</p></section>
+    <div id="patients-toast" class="patients-toast hidden" role="status" aria-live="polite"></div>
+    <section class="patients-layout">
+        <aside class="patients-sidebar">
+            <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="patient-search" type="search" placeholder="Buscar por mascota, propietario, código, especie o raza..."></div>
+            <div id="patient-list" class="patient-list"><div class="patient-loading">Cargando pacientes...</div></div>
+            <button id="view-all-patients" type="button" class="view-all-link">Ver todos los pacientes</button>
+        </aside>
+        <section class="patient-record">
+            <div id="record-empty" class="record-empty"><i class="fa-solid fa-paw"></i><p>Selecciona un paciente para consultar su expediente.</p></div>
+            <div id="record-content" hidden>
+                <div class="record-main-header"><div class="record-profile">
+                    <div class="record-photo"><i class="fa-solid fa-dog"></i></div>
+                    <div><h2 id="record-pet-name">—</h2><p id="record-pet-species">—</p>
+                        <div class="record-actions">
+                            <button id="edit-record" type="button" class="btn btn-primary"><i class="fa-solid fa-pen-to-square"></i> Editar expediente</button>
+                            <button id="history-button" type="button" class="btn btn-secondary"><i class="fa-solid fa-clock-rotate-left"></i> Historial</button>
+                            <button id="apply-vaccine" type="button" class="btn btn-primary"><i class="fa-solid fa-syringe"></i> Aplicar vacuna</button>
+                        </div>
+                    </div>
+                </div></div>
+                <div class="record-info-grid">
+                    <div class="info-item"><i class="fa-solid fa-venus-mars"></i><span>Sexo:</span><strong>Sin información.</strong></div>
+                    <div class="info-item"><i class="fa-solid fa-hourglass-half"></i><span>Edad:</span><strong id="record-age">Sin información.</strong></div>
+                    <div class="info-item"><i class="fa-solid fa-weight-scale"></i><span>Peso:</span><strong>Sin información.</strong></div>
+                    <div class="info-item"><i class="fa-solid fa-user"></i><span>Propietario:</span><strong id="record-owner">—</strong></div>
+                    <div class="info-item"><i class="fa-solid fa-phone"></i><span>Teléfono:</span><strong id="record-phone">—</strong></div>
+                    <div class="info-item"><i class="fa-solid fa-calendar-plus"></i><span>Registro:</span><strong>Sin información.</strong></div>
+                    <div class="info-item"><i class="fa-solid fa-barcode"></i><span>Código:</span><strong id="record-code">—</strong></div>
+                    <div class="info-item"><i class="fa-solid fa-heart-pulse"></i><span>Estado:</span><strong class="status-active">Activo</strong></div>
+                </div>
+                <div class="record-cards">
+                    <article class="record-card"><h3><i class="fa-solid fa-calendar-days"></i> Últimas visitas</h3><div id="record-visits" class="card-content-empty">Sin historial registrado.</div></article>
+                    <article class="record-card"><h3><i class="fa-solid fa-syringe"></i> Vacunas aplicadas</h3><div id="record-vaccines" class="card-content-empty">Sin vacunas registradas.</div></article>
+                    <article class="record-card"><h3><i class="fa-solid fa-clipboard"></i> Notas médicas</h3><div id="record-notes" class="card-content-empty">Sin notas registradas.</div></article>
+                </div>
+            </div>
+        </section>
+    </section>
+</main>
 
+<div id="clinical-modal" class="history-modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="history-modal">
+        <div class="history-modal-header"><div><p id="modal-label" class="modal-label">Expediente</p><h2 id="modal-title">Editar expediente</h2></div><button class="btn history-close-btn" type="button" data-close-modal><i class="fa-solid fa-xmark"></i></button></div>
+        <div class="history-modal-body">
+            <form id="record-form" class="clinical-form" novalidate>
+                <label>Notas médicas<textarea id="edit-notes" rows="4" maxlength="255"></textarea></label>
+                <label>Diagnóstico<textarea id="edit-diagnosis" rows="3" maxlength="255"></textarea></label>
+                <label>Tratamiento<textarea id="edit-treatment" rows="3" maxlength="255"></textarea></label>
+                <div id="record-form-error" class="form-inline-error"></div>
+                <div class="history-modal-actions"><button type="button" class="btn btn-secondary" data-close-modal>Cancelar</button><button type="submit" class="btn btn-primary">Guardar cambios</button></div>
+            </form>
+            <form id="vaccine-form" class="clinical-form" hidden novalidate>
+                <label>Nombre de la vacuna *<input id="vaccine-name" maxlength="100" required></label>
+                <label>Fecha de aplicación *<input id="vaccine-date" type="date" required></label>
+                <label>Próxima aplicación<input id="vaccine-next-date" type="date"></label>
+                <div id="vaccine-form-error" class="form-inline-error"></div>
+                <div class="history-modal-actions"><button type="button" class="btn btn-secondary" data-close-modal>Cancelar</button><button type="submit" class="btn btn-primary">Registrar vacuna</button></div>
+            </form>
+            <div id="history-content" hidden></div>
+        </div>
+    </div>
+</div>
+<script src="js/pages.js"></script><script src="js/pacientes-veterinario.js"></script>
+</body>
+</html>

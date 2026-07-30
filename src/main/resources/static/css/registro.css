@@ -1,0 +1,129 @@
+/* =========================
+   REGISTRO CLIENTE PAWSMATCH
+========================= */
+
+.page-register {
+    min-height: calc(100vh - 150px);
+    align-items: flex-start;
+    padding-top: 36px;
+}
+
+.register-card {
+    max-width: 620px;
+}
+
+.register-card .section-title {
+    margin-bottom: 22px;
+}
+
+.register-card .section-title i {
+    color: #0f9db8;
+}
+
+.register-card .section-title h1 {
+    font-size: 30px;
+}
+
+.register-card .form-login {
+    gap: 15px;
+}
+
+.register-card .input-icon {
+    height: 50px;
+}
+
+.register-card .input-icon.campo-error {
+    border: 1.5px solid #ef4444 !important;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+    background-color: #fffafa;
+    border-radius: 14px;
+}
+
+.register-card .input-icon.campo-error input {
+    border-color: transparent !important;
+    box-shadow: none !important;
+    background: transparent;
+}
+
+.registro-message {
+    margin-bottom: 18px;
+    text-align: center;
+    font-weight: 800;
+}
+
+.registro-message-success {
+    color: #15803d;
+}
+
+.registro-message-error,
+.password-error {
+    color: #dc2626;
+}
+
+.password-error {
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.register-link {
+    text-align: center;
+    margin-top: 8px;
+    color: #64748b;
+    font-weight: 700;
+}
+
+.register-link a {
+    color: #0f9db8;
+    text-decoration: none;
+    font-weight: 900;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+.register-info-box {
+    background: #e9fbff;
+    border-color: #bdeef7;
+}
+
+.register-info-box h2 {
+    color: #0f172a;
+}
+
+.register-info-box p {
+    color: #475569;
+}
+
+.footer {
+    height: 58px;
+    background: #07152f;
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 26px;
+    font-size: 14px;
+}
+
+.footer span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+    .page-register {
+        padding-top: 28px;
+    }
+
+    .footer {
+        height: auto;
+        padding: 18px 22px;
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+    }
+}

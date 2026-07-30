@@ -1,34 +1,299 @@
-<div class="table-wrap">
-    <table>
-        <thead>
-            <tr>
-                <th>Folio</th>
-                <th>Fecha</th>
-                <th>Mascota / propietario</th>
-                <th>Servicio</th>
-                <th>Estado</th>
-                <th>Veterinario</th>
-                <th>Acciones</th>
-            </tr>
-        </thead>
-        <tbody id="citas-body">
-            <!-- Filas dinámicas cargadas desde /citas/recepcion -->
-            <!-- Ejemplo de fila -->
-            <!--
-            <tr>
-                <td>15</td>
-                <td>2026-07-20 10:30</td>
-                <td>Max / Juan Pérez</td>
-                <td>Consulta general</td>
-                <td>Pendiente</td>
-                <td>Dra. Ana López</td>
-                <td>
-                    <button class="btn-confirm" data-id="15">Confirmar</button>
-                    <button class="btn-cancel" data-id="15">Cancelar</button>
-                </td>
-            </tr>
-            -->
-        </tbody>
-    </table>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestionar citas | PawsMatch</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/citas-recepcion.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body data-page="recepcionCitas">
+
+<header class="topbar">
+    <a class="brand" href="dashboard-recepcion.html">
+        <span class="brand-mark">🐾</span>
+        <span>
+            Paws Match
+            <small>Panel de recepción</small>
+        </span>
+    </a>
+
+    <nav class="nav-links">
+        <a href="dashboard-recepcion.html">
+            <i class="fa-solid fa-chart-line"></i>
+            Inicio
+        </a>
+
+        <a class="active-link" href="citas-recepcion.html">
+            <i class="fa-solid fa-calendar-days"></i>
+            Gestionar citas
+        </a>
+
+        <a href="recepcion-registrar-paciente.html">
+            <i class="fa-solid fa-user-plus"></i>
+            Registrar paciente
+        </a>
+
+        <a href="login.html" onclick="localStorage.clear()">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Salir
+        </a>
+    </nav>
+</header>
+
+<main class="appointments-admin-page">
+
+    <section class="appointments-heading">
+        <div>
+            <h1>Gestión de citas</h1>
+            <p>
+                Revisa las solicitudes recibidas y acepta o cancela cada cita.
+            </p>
+        </div>
+
+    </section>
+
+    <section class="appointment-summary">
+        <article class="summary-card">
+            <div class="summary-icon">
+                <i class="fa-solid fa-clock"></i>
+            </div>
+
+            <div>
+                <p>Pendientes</p>
+                <strong id="count-pending">—</strong>
+                <small>Solicitudes por revisar</small>
+            </div>
+        </article>
+
+        <article class="summary-card">
+            <div class="summary-icon">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+
+            <div>
+                <p>Confirmadas</p>
+                <strong id="count-confirmed">—</strong>
+                <small>Citas aceptadas</small>
+            </div>
+        </article>
+
+        <article class="summary-card">
+            <div class="summary-icon">
+                <i class="fa-solid fa-circle-xmark"></i>
+            </div>
+
+            <div>
+                <p>Canceladas</p>
+                <strong id="count-cancelled">—</strong>
+                <small>No disponibles</small>
+            </div>
+        </article>
+    </section>
+
+    <section class="appointments-tools">
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+                id="citas-search"
+                type="text"
+                placeholder="Buscar por dueño, mascota o servicio..."
+            >
+        </div>
+
+        <select id="citas-status-filter">
+            <option value="">Todos los estados</option>
+            <option value="Pendiente">Pendiente</option>
+            <option value="Confirmada">Confirmada</option>
+            <option value="EN_ESPERA">En espera</option>
+            <option value="EN_CONSULTA">En consulta</option>
+            <option value="COMPLETADA">Completada</option>
+            <option value="Cancelada">Cancelada</option>
+        </select>
+
+        <button id="citas-filter-button" type="button" class="btn btn-secondary">
+            <i class="fa-solid fa-filter"></i>
+            Filtrar
+        </button>
+    </section>
+
+    <div
+        id="citas-message"
+        class="citas-message"
+        role="status"
+        aria-live="polite"
+        hidden
+    ></div>
+
+    <section class="appointments-layout">
+
+        <article class="appointments-panel">
+            <div class="panel-title">
+                <h2>Solicitudes de cita</h2>
+                <p>Lista de citas registradas por clientes e invitados.</p>
+            </div>
+
+            <div class="appointments-table-wrapper">
+                <table class="appointments-table">
+                    <thead>
+                        <tr>
+                            <th>Solicitante</th>
+                            <th>Mascota</th>
+                            <th>Servicio</th>
+                            <th>Fecha / Hora</th>
+                            <th>Origen</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="citas-body">
+                        <tr>
+                            <td colspan="7" class="table-empty-state">Cargando citas...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </article>
+
+        <aside class="appointment-detail-panel">
+            <div class="detail-header">
+                <div class="detail-icon">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                </div>
+
+                <div>
+                    <h2>Detalle rápido</h2>
+                    <p>Selecciona una cita para revisar sus datos.</p>
+                </div>
+            </div>
+
+            <div id="detail-empty" class="detail-empty">
+                Selecciona una fila para consultar la información de la cita.
+            </div>
+
+            <div id="detail-content" class="detail-card" hidden>
+                <span id="detail-status" class="status-badge status-pending"></span>
+
+                <h3 id="detail-title"></h3>
+
+                <ul>
+                    <li>
+                        <i class="fa-solid fa-user"></i>
+                        <span id="detail-owner"></span>
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-phone"></i>
+                        <span id="detail-phone"></span>
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-calendar"></i>
+                        <span id="detail-date-time"></span>
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-paw"></i>
+                        <span id="detail-species-breed"></span>
+                    </li>
+                </ul>
+
+                <p id="detail-comments"></p>
+                <p id="detail-reception-comment"></p>
+            </div>
+
+            <section id="veterinarian-assignment" class="veterinarian-assignment" hidden>
+                <h3>Asignación veterinaria</h3>
+                <p>Selecciona quién atenderá esta cita antes de confirmarla.</p>
+                <div class="assignment-field">
+                    <label for="assigned-veterinarian">Veterinario <span aria-hidden="true">*</span></label>
+                    <select id="assigned-veterinarian" required>
+                        <option value="">Selecciona un veterinario</option>
+                    </select>
+                </div>
+                <div class="assignment-field">
+                    <label for="appointment-date">Fecha programada <span aria-hidden="true">*</span></label>
+                    <input id="appointment-date" type="date" required>
+                </div>
+                <div class="assignment-field">
+                    <label for="appointment-time">Horario disponible <span aria-hidden="true">*</span></label>
+                    <select id="appointment-time" required>
+                        <option value="">Selecciona primero un veterinario</option>
+                    </select>
+                </div>
+                <span id="assigned-veterinarian-error" class="field-error" role="alert"></span>
+            </section>
+
+            <section class="reception-comment-box">
+                <h3>Comentario de recepción</h3>
+                <p>Se guardará con la programación o cancelación y será visible al solicitante.</p>
+                <label for="reception-comment">Comentario</label>
+                <textarea id="reception-comment" rows="5" maxlength="500"
+                    placeholder="Escribe el motivo si vas a cancelar la cita..."></textarea>
+                <div class="reception-comment-box__footer">
+                    <span id="reception-comment-error" role="alert"></span>
+                    <small><span id="reception-comment-count">0</span>/500</small>
+                </div>
+            </section>
+
+            <div class="detail-actions">
+                <button id="detail-confirm" type="button" class="btn btn-success" disabled>
+                    <i class="fa-solid fa-check"></i>
+                    Programar cita
+                </button>
+
+                <button id="detail-reject" type="button" class="btn btn-danger" disabled>
+                    <i class="fa-solid fa-xmark"></i>
+                    Cancelar cita
+                </button>
+            </div>
+
+            <article class="info-note">
+                <i class="fa-solid fa-circle-info"></i>
+                <p>
+                    El comentario se mostrará al solicitante cuando consulte su folio.
+                </p>
+            </article>
+        </aside>
+
+    </section>
+
+</main>
+
+<div
+    id="reject-modal"
+    class="reception-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="reject-modal-title"
+    hidden
+>
+    <div class="reception-modal__card">
+        <div class="reception-modal__icon reception-modal__icon--danger">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+
+        <h2 id="reject-modal-title">Cancelar cita</h2>
+        <p>¿Seguro que deseas cancelar esta cita? El comentario será visible para el solicitante.</p>
+
+        <div id="reject-modal-error" class="reception-modal__error" role="alert" hidden></div>
+
+        <div class="reception-modal__actions">
+            <button type="button" class="btn btn-secondary" data-close-modal="reject-modal">
+                No, volver
+            </button>
+            <button id="confirm-reject" type="button" class="btn btn-danger">
+                Sí, cancelar cita
+            </button>
+        </div>
+    </div>
 </div>
 
+<script src="js/pages.js"></script>
+<script src="js/recepcion-citas.js"></script>
+</body>
+</html>

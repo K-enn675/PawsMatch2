@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supervisión de recepción | PawsMatch</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/admin-supervision.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body data-page="adminReceptionOverview">
+<header class="topbar">
+    <a class="brand" href="dashboard-admin.html"><span class="brand-mark">🐾</span><span>Paws Match<small>Panel administrativo</small></span></a>
+    <nav class="nav-links">
+        <a href="dashboard-admin.html"><i class="fa-solid fa-chart-line"></i> Inicio</a>
+        <a href="usuarios-admin.html"><i class="fa-solid fa-users-gear"></i> Usuarios</a>
+        <a href="reportes-admin.html"><i class="fa-solid fa-chart-pie"></i> Reportes</a>
+        <a href="login.html" onclick="localStorage.clear()"><i class="fa-solid fa-right-from-bracket"></i> Salir</a>
+    </nav>
+</header>
+<main class="supervision-page">
+    <section class="supervision-heading">
+        <div><div class="title-line"><h1>Supervisión de recepción</h1><span class="readonly-badge"><i class="fa-solid fa-eye"></i> Vista solo lectura</span></div>
+        <p>Resumen y control de la actividad de recepción en tiempo real.</p></div>
+    </section>
+    <div id="supervision-dashboard-error" class="supervision-error hidden" role="alert"></div>
+    <section class="supervision-stats">
+        <article><i class="fa-solid fa-calendar-day"></i><div><p>Citas de hoy</p><strong id="supervision-metric-today">0</strong></div></article>
+        <article><i class="fa-solid fa-clock"></i><div><p>Pendientes</p><strong id="supervision-metric-pending">0</strong></div></article>
+        <article><i class="fa-solid fa-circle-check"></i><div><p>Confirmadas</p><strong id="supervision-metric-confirmed">0</strong></div></article>
+        <article><i class="fa-solid fa-hourglass-half"></i><div><p>En espera</p><strong id="supervision-metric-waiting">0</strong></div></article>
+    </section>
+    <section class="supervision-panel">
+        <div class="panel-heading"><h2>Próximas citas</h2><p>Agenda próxima registrada en el sistema.</p></div>
+        <div class="table-scroll"><table><thead><tr><th>Hora</th><th>Mascota</th><th>Servicio</th><th>Veterinario asignado</th><th>Estado</th></tr></thead>
+        <tbody id="supervision-upcoming-body"><tr><td colspan="5" class="empty-cell">No hay próximas citas registradas.</td></tr></tbody></table></div>
+    </section>
+    <section class="supervision-panel">
+        <div class="panel-heading"><h2>Solicitudes recientes</h2><p>Solicitudes recibidas por clientes e invitados.</p></div>
+        <div class="table-scroll"><table><thead><tr><th>Solicitante</th><th>Mascota</th><th>Servicio</th><th>Fecha propuesta</th><th>Veterinario asignado</th><th>Estado</th></tr></thead>
+        <tbody id="supervision-requests-body"><tr><td colspan="6" class="empty-cell">No hay solicitudes recientes.</td></tr></tbody></table></div>
+    </section>
+</main>
+<script src="js/pages.js"></script>
+<script src="js/admin-supervision.js"></script>
+</body>
+</html>

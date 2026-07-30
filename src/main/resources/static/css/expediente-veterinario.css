@@ -1,0 +1,589 @@
+/* =========================
+   EXPEDIENTE VETERINARIO
+========================= */
+
+.record-page {
+    min-height: calc(100vh - 86px);
+    background: #f7f9fc;
+    padding: 28px 32px 40px;
+}
+
+.record-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 18px;
+}
+
+.record-header h1 {
+    margin: 0 0 4px;
+    color: #111827;
+    font-size: 30px;
+    font-weight: 900;
+}
+
+.record-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 15px;
+    max-width: 780px;
+}
+
+.record-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 18px;
+    align-items: flex-start;
+}
+
+.record-sidebar,
+.record-main-panel {
+    background: #ffffff;
+    border: 1px solid #dbe3ea;
+    border-radius: 18px;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.04);
+}
+
+.record-sidebar {
+    padding: 18px;
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.patient-profile-card {
+    text-align: center;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 20px;
+    margin-bottom: 18px;
+}
+
+.patient-photo {
+    width: 96px;
+    height: 96px;
+    border-radius: 24px;
+    background: #e9fbff;
+    color: #0f9db8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 44px;
+    margin: 0 auto 14px;
+    box-shadow: inset 0 0 0 1px #c8edf4;
+}
+
+.patient-profile-card h2 {
+    margin: 0;
+    color: #111827;
+    font-size: 28px;
+    font-weight: 900;
+}
+
+.patient-profile-card p {
+    margin: 4px 0 12px;
+    color: #64748b;
+    font-weight: 800;
+}
+
+.verified-icon {
+    color: #0f9db8;
+    font-size: 16px;
+}
+
+.status-active {
+    background: #dcfce7;
+    color: #166534 !important;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 900 !important;
+    display: inline-flex;
+}
+
+.patient-info-list {
+    display: grid;
+    gap: 13px;
+}
+
+.info-line {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #fbfdff;
+    border: 1px solid #e5e7eb;
+    border-radius: 15px;
+    padding: 13px;
+}
+
+.info-line i {
+    width: 36px;
+    height: 36px;
+    border-radius: 13px;
+    background: #e9fbff;
+    color: #0f9db8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.info-line span {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.info-line strong {
+    display: block;
+    color: #111827;
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.sidebar-note {
+    margin-top: auto;
+    background: #eaf9fc;
+    border: 1px solid #c8edf4;
+    border-radius: 16px;
+    padding: 15px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.sidebar-note i {
+    color: #0f9db8;
+    margin-top: 2px;
+}
+
+.sidebar-note p {
+    margin: 0;
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.5;
+    font-weight: 700;
+}
+
+/* PANEL DERECHO */
+
+.record-main-panel {
+    max-width: 980px;
+    min-height: auto;
+    padding: 18px;
+}
+
+.record-main-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.record-main-title h2 {
+    margin: 0;
+    color: #111827;
+    font-size: 24px;
+    font-weight: 900;
+}
+
+.record-main-title p {
+    margin: 4px 0 0;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.consultation-badge {
+    background: #e9fbff;
+    color: #0f9db8;
+    border: 1px solid #c8edf4;
+    border-radius: 999px;
+    padding: 9px 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.record-form {
+    display: grid;
+    gap: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.form-group {
+    display: grid;
+    gap: 8px;
+}
+
+.form-wide {
+    grid-column: span 2;
+}
+
+.form-group label {
+    color: #374151;
+    font-weight: 900;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    border: 1px solid #cfd8e3;
+    border-radius: 14px;
+    background: #fbfdff;
+    padding: 13px 14px;
+    font-family: inherit;
+    font-size: 15px;
+    color: #111827;
+    outline: none;
+    resize: vertical;
+}
+
+.form-group input,
+.form-group select {
+    height: 48px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #0f9db8;
+    box-shadow: 0 0 0 4px rgba(15, 157, 184, 0.12);
+}
+
+.expediente-toast {
+    position: sticky;
+    top: 18px;
+    z-index: 10;
+    margin-bottom: 18px;
+    border: 1px solid #86cfcf;
+    border-radius: 18px;
+    background: #ecfdf5;
+    color: #164e34;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    padding: 18px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    width: min(100%, 720px);
+}
+
+.expediente-toast.hidden {
+    display: none;
+}
+
+.expediente-toast-icon {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: #def7ec;
+    color: #166534;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+}
+
+.expediente-toast-content {
+    flex: 1;
+}
+
+.expediente-toast-content h4 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 900;
+    color: #0f172a;
+}
+
+.expediente-toast-content p {
+    margin: 8px 0 0;
+    color: #14532d;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.expediente-toast-close {
+    background: transparent;
+    border: none;
+    color: #166534;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 4px;
+    line-height: 1;
+}
+
+.expediente-error {
+    position: sticky;
+    top: 18px;
+    z-index: 10;
+    margin-bottom: 18px;
+    border: 1px solid #fca5a5;
+    border-radius: 18px;
+    background: #fef2f2;
+    color: #991b1b;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    padding: 18px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    width: min(100%, 720px);
+}
+
+.expediente-error.hidden {
+    display: none;
+}
+
+.expediente-error i {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: #fee2e2;
+    color: #991b1b;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+}
+
+.expediente-error p {
+    margin: 0;
+    color: #991b1b;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.field-invalid {
+    border-color: #dc2626 !important;
+    box-shadow: 0 0 0 4px rgba(254, 226, 226, 0.6);
+}
+
+.vaccines-section {
+    border: 1px solid #dbe3ea;
+    background: #fbfdff;
+    border-radius: 18px;
+    padding: 18px;
+}
+
+.section-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.section-title-row h2 {
+    margin: 0;
+    color: #111827;
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.section-title-row p {
+    margin: 4px 0 0;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.section-chip {
+    background: #e9fbff;
+    color: #0f9db8;
+    border: 1px solid #c8edf4;
+    border-radius: 999px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.vaccines-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.8fr 0.8fr;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.vaccines-history {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.vaccine-item {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 15px;
+    padding: 13px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.vaccine-item i {
+    width: 34px;
+    height: 34px;
+    border-radius: 12px;
+    background: #dcfce7;
+    color: #166534;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vaccine-item strong {
+    display: block;
+    color: #111827;
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.vaccine-item span {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* MENSAJES Y BOTONES */
+
+.hidden {
+    display: none !important;
+}
+
+.success-message,
+.error-message {
+    padding: 13px 15px;
+    border-radius: 14px;
+    font-weight: 800;
+}
+
+.success-message {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.error-message {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.btn {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: 0.2s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    background: #0f9db8;
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background: #0c8ca4;
+}
+
+.btn-secondary {
+    background: #ffffff;
+    color: #334155;
+    border: 1px solid #cfd8e3;
+}
+
+.btn-secondary:hover {
+    background: #f8fafc;
+}
+
+.active-link {
+    color: #0f9db8 !important;
+    font-weight: 900;
+    position: relative;
+}
+
+.active-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    width: 100%;
+    height: 3px;
+    border-radius: 3px;
+    background: #0f9db8;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1200px) {
+    .record-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .record-sidebar,
+    .record-main-panel {
+        min-height: auto;
+    }
+
+    .vaccines-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 760px) {
+    .record-page {
+        padding: 24px 18px 36px;
+    }
+
+    .record-header,
+    .record-main-title,
+    .section-title-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .form-grid,
+    .vaccines-history {
+        grid-template-columns: 1fr;
+    }
+
+    .form-wide {
+        grid-column: span 1;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions .btn,
+    .record-header .btn {
+        width: 100%;
+    }
+}

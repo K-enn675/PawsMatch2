@@ -1,7 +1,11 @@
 target/
-.vscode/.ropeproject/
+.vscode/
 .idea/
 *.iml
 *.class
 *.log
+.env
+.env.*
+src/main/resources/application.properties
+!src/main/resources/application.properties.example
 .DS_Store

@@ -1,0 +1,263 @@
+.status-page {
+    min-height: calc(100vh - 86px);
+    padding: 44px 24px;
+    background:
+        radial-gradient(circle at top left, rgba(15, 157, 184, 0.12), transparent 34%),
+        #f7f9fc;
+}
+
+.status-heading {
+    max-width: 760px;
+    margin: 0 auto 24px;
+    text-align: center;
+}
+
+.status-heading__icon {
+    width: 66px;
+    height: 66px;
+    margin: 0 auto 16px;
+    border-radius: 20px;
+    background: #e9fbff;
+    color: #0f9db8;
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+}
+
+.status-heading h1 {
+    margin: 0 0 10px;
+    color: #111827;
+    font-size: 34px;
+    font-weight: 900;
+}
+
+.status-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 17px;
+    line-height: 1.55;
+}
+
+.status-card {
+    width: min(100%, 760px);
+    margin: 0 auto;
+    padding: 26px;
+    border: 1px solid #dbe3ea;
+    border-radius: 24px;
+    background: #ffffff;
+    box-shadow: 0 16px 42px rgba(15, 23, 42, 0.08);
+}
+
+.status-form label {
+    display: block;
+    margin-bottom: 9px;
+    color: #374151;
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.status-form__controls {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+}
+
+.status-form__input {
+    min-height: 54px;
+    padding: 0 16px;
+    border: 1px solid #cfd8e3;
+    border-radius: 14px;
+    background: #fbfdff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status-form__input:focus-within {
+    border-color: #0f9db8;
+    box-shadow: 0 0 0 4px rgba(15, 157, 184, 0.12);
+    background: #ffffff;
+}
+
+.status-form__input i {
+    color: #94a3b8;
+}
+
+.status-form__input input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #111827;
+    font: inherit;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.status-form .btn:disabled {
+    cursor: wait;
+    opacity: 0.6;
+}
+
+.status-error {
+    margin-top: 18px;
+    padding: 13px 16px;
+    border: 1px solid #fecaca;
+    border-radius: 14px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 14px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.status-error[hidden],
+.status-result[hidden] {
+    display: none;
+}
+
+.status-result {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.status-result__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.status-result__header p {
+    margin: 0 0 7px;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.status-result__header > i {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    background: #e9fbff;
+    color: #0f9db8;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+}
+
+.appointment-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.status-pendiente {
+    background: #fff7dc;
+    color: #92400e;
+}
+
+.status-confirmada {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-reagendada {
+    background: #e0f2fe;
+    color: #075985;
+}
+
+.status-rechazada {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.status-result__message {
+    margin: 18px 0;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+.status-result__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 0;
+}
+
+.status-result__grid div {
+    padding: 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: #fbfdff;
+}
+
+.status-result__grid dt {
+    margin-bottom: 4px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.status-result__grid dd {
+    margin: 0;
+    color: #1f2937;
+    font-weight: 900;
+    overflow-wrap: anywhere;
+}
+
+.status-result > .btn {
+    margin-top: 18px;
+}
+
+.status-comment { margin-top: 18px; padding: 16px; border: 1px solid #bae6fd; border-radius: 14px; background: #f0f9ff; }
+.status-comment[hidden] { display: none; }
+.status-comment h3 { margin: 0 0 8px; color: #0c4a6e; font-size: 15px; }
+.status-comment p { margin: 0; color: #334155; line-height: 1.55; white-space: pre-wrap; }
+.status-cancelada { background: #fee2e2; color: #991b1b; }
+
+.btn-secondary {
+    background: #ffffff;
+    color: #334155 !important;
+    border: 1px solid #cfd8e3;
+}
+
+.active-link {
+    color: #0f9db8 !important;
+    font-weight: 900 !important;
+}
+
+@media (max-width: 720px) {
+    .status-page {
+        padding: 30px 16px;
+    }
+
+    .status-heading h1 {
+        font-size: 28px;
+    }
+
+    .status-card {
+        padding: 20px 16px;
+    }
+
+    .status-form__controls,
+    .status-result__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .status-form__controls .btn,
+    .status-result > .btn {
+        width: 100%;
+    }
+}

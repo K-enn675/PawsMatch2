@@ -39,6 +39,11 @@ public class CitaController {
         return citaService.crearExpress(request);
     }
 
+    @GetMapping("/estado/folio/{folio}")
+    public Map<String, Object> estadoPorFolio(@PathVariable String folio) {
+        return citaService.consultarEstadoPorFolio(folio);
+    }
+
     @GetMapping
     public List<Map<String, Object>> todas(HttpSession session) {
         sessionGuard.requireRole(session, RolUsuario.Administrador, RolUsuario.Recepcionista);

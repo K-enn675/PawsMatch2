@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitudes por asignar | PawsMatch</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/solicitudes-recepcion.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body data-page="solicitudesRecepcion">
+<header class="topbar">
+    <a class="brand" href="dashboard-recepcion.html">
+        <span class="brand-mark">🐾</span>
+        <span>Paws Match<small>Panel de recepción</small></span>
+    </a>
+    <nav class="nav-links">
+        <a href="dashboard-recepcion.html"><i class="fa-solid fa-chart-line"></i> Inicio</a>
+        <a href="citas-recepcion.html"><i class="fa-solid fa-calendar-days"></i> Gestionar citas</a>
+        <a href="recepcion-registrar-paciente.html"><i class="fa-solid fa-user-plus"></i> Registrar paciente</a>
+        <a href="login.html" onclick="localStorage.clear()"><i class="fa-solid fa-right-from-bracket"></i> Salir</a>
+    </nav>
+</header>
+
+<main class="requests-page">
+    <section class="requests-heading">
+        <div>
+            <a class="back-link" href="dashboard-recepcion.html"><i class="fa-solid fa-arrow-left"></i> Volver al dashboard</a>
+            <h1>Solicitudes por asignar</h1>
+            <p>Revisa las solicitudes recibidas y asígnalas a un veterinario disponible.</p>
+        </div>
+    </section>
+
+    <div id="requests-message" class="requests-message" role="status" aria-live="polite" hidden></div>
+
+    <section class="requests-card">
+        <div class="section-title">
+            <div><h2>Solicitudes recibidas</h2><p>Selecciona una solicitud para asignarla o consultar su programación.</p></div>
+            <span id="pending-count" class="count-badge">0 pendientes</span>
+        </div>
+        <div class="requests-table-wrap">
+            <table class="requests-table">
+                <thead><tr>
+                    <th>Solicitante</th><th>Mascota</th><th>Servicio</th><th>Fecha solicitada</th>
+                    <th>Hora solicitada</th><th>Estado</th><th>Veterinario asignado</th><th>Acción</th>
+                </tr></thead>
+                <tbody id="requests-body">
+                    <tr><td colspan="8" class="empty-cell"><strong>Cargando solicitudes...</strong></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="privacy-note"><i class="fa-solid fa-lock"></i> La asignación veterinaria es información interna de recepción, veterinaria y administración.</p>
+    </section>
+
+    <section class="requests-card agenda-card">
+        <div class="section-title">
+            <div><h2>Agenda por veterinario</h2><p>Consulta horarios disponibles antes de asignar una cita.</p></div>
+            <label class="date-filter" for="agenda-date">Fecha
+                <input id="agenda-date" type="date">
+            </label>
+        </div>
+        <div id="agenda-grid" class="agenda-grid"><div class="empty-panel">Cargando agenda...</div></div>
+    </section>
+</main>
+
+<div id="assignment-modal" class="assignment-modal" role="dialog" aria-modal="true" aria-labelledby="assignment-title" hidden>
+    <div class="assignment-dialog">
+        <button id="close-assignment" class="modal-close" type="button" aria-label="Cerrar">&times;</button>
+        <div class="modal-heading">
+            <span><i class="fa-solid fa-calendar-check"></i></span>
+            <div><h2 id="assignment-title">Asignar cita</h2><p>Completa la programación con un horario disponible.</p></div>
+        </div>
+        <dl class="request-summary">
+            <div><dt>Solicitante</dt><dd id="modal-owner">—</dd></div>
+            <div><dt>Mascota</dt><dd id="modal-pet">—</dd></div>
+            <div><dt>Servicio</dt><dd id="modal-service">—</dd></div>
+            <div><dt>Fecha y hora solicitadas</dt><dd id="modal-requested">—</dd></div>
+        </dl>
+        <div class="request-comment"><strong>Comentario del solicitante</strong><p id="modal-comment">Sin comentarios.</p></div>
+        <form id="assignment-form" novalidate>
+            <div class="form-grid">
+                <label>Veterinario <span>*</span><select id="assignment-vet" required><option value="">Selecciona un veterinario</option></select></label>
+                <label>Fecha <span>*</span><input id="assignment-date" type="date" required></label>
+                <label>Horario disponible <span>*</span><select id="assignment-time" required disabled><option value="">Selecciona veterinario y fecha</option></select></label>
+            </div>
+            <label class="comment-label">Comentario de recepción
+                <textarea id="assignment-comment" rows="3" maxlength="500" placeholder="Mensaje para el solicitante (opcional)"></textarea>
+            </label>
+            <div id="assignment-error" class="form-error" role="alert"></div>
+            <div class="modal-actions">
+                <button id="cancel-request" type="button" class="btn-danger"><i class="fa-solid fa-xmark"></i> Cancelar solicitud</button>
+                <button id="submit-assignment" type="submit" class="btn-primary"><i class="fa-solid fa-check"></i> Asignar cita</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="js/pages.js"></script>
+<script src="js/solicitudes-recepcion.js"></script>
+</body>
+</html>
